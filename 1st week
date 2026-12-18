@@ -1,2 +1,2 @@
-Remove-Item -Recurse -Force "$env:USERPROFILE\.m2\repository\m3-3.6.3\com\uhg\parent\2.0.6"
+Remove-Item -LiteralPath "$env:USERPROFILE\.m2\repo1\m3-3.6.3\com\uhg\parent\2.0.6" -Recurse -Force
 mvn -U clean install -DskipTests
