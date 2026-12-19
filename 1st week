@@ -1,20 +1,449 @@
-[WARN ] 2026-12-19 18:28:46.129 [http-nio-8080-exec-6] AbstractStandardFragmentInsertionTagProcessor:396 - systemuser|Alpha|CvyU0BKjgC3W| [THYMELEAF][http-nio-8080-exec-6][utilities] Deprecated unwrapped fragment expression "common/footer" found in template utilities, line 1256, col 6. Please use the complete syntax of fragment expressions instead ("~{common/footer}"). The old, unwrapped syntax for fragment expressions will be removed in future versions of Thymeleaf.
-[WARN ] 2026-12-19 18:28:46.133 [http-nio-8080-exec-6] AbstractStandardFragmentInsertionTagProcessor:396 - systemuser|Alpha|CvyU0BKjgC3W| [THYMELEAF][http-nio-8080-exec-6][common/footer] Deprecated unwrapped fragment expression "common/chatbot" found in template common/footer, line 18, col 10. Please use the complete syntax of fragment expressions instead ("~{common/chatbot}"). The old, unwrapped syntax for fragment expressions will be removed in future versions of Thymeleaf.
-[INFO ] 2026-12-19 18:28:53.328 [http-nio-8080-exec-7] LoggingInterceptor:35 - systemuser|Alpha|rJJUGcS0oHTe| systemuser|Alpha|rJJUGcS0oHTe|  CSRF Token received
-[INFO ] 2026-12-19 18:28:53.335 [http-nio-8080-exec-7] UtilitiesController:1279 - systemuser|Alpha|rJJUGcS0oHTe| systemuser|Alpha|rJJUGcS0oHTe| handlePdutSubmitQuery - Started
-[DEBUG] 2026-12-19 18:28:53.344 [pdut-automation-7ef9b258-1954-4120-8e33-f197112f2f40] WebManager:447 -  initPdutBrowser - Initializing SAUCECHROME_STAGE driver for PDUTSUBMITQUERY
-Dec 19, 2026 6:28:53 PM org.openqa.selenium.remote.tracing.opentelemetry.OpenTelemetryTracer createTracer
-INFO: Using OpenTelemetry for tracing
-[DEBUG] 2026-12-19 18:29:01.956 [pdut-automation-7ef9b258-1954-4120-8e33-f197112f2f40] MyDriver:380 -  SAUCECHROME_STAGE - New driver is initialized
-[INFO ] 2026-12-19 18:29:10.004 [pdut-automation-7ef9b258-1954-4120-8e33-f197112f2f40] WebManager:495 -  signInToPdut - Landed on URL: https://authgateway1-stg.entiam.uhg.com/as/IFtpT8zN3u/resume/as/authorization.ping | Title:  | HTTPStatus: 401
-[ERROR] 2026-12-19 18:30:14.142 [pdut-automation-7ef9b258-1954-4120-8e33-f197112f2f40] WebManager:559 -  signInToPdut Failed :: URL=https://authgateway1-stg.entiam.uhg.com/as/IFtpT8zN3u/resume/as/authorization.ping | HTTPStatus=401 | Title= | PageSnippet=<html><head></head><body></body></html> | Error=Expected condition failed: waiting for com.optum.cirrus.member.tdmdss.member.selenium.WebManager$$Lambda/0x0000017201f01c38@10683c4a (tried for 45 second(s) with 500 milliseconds interval)
-Build info: version: '4.13.0', revision: 'ba948ece5b*'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.2'
-Driver info: org.openqa.selenium.remote.RemoteWebDriver
-Capabilities {acceptInsecureCerts: true, browserName: chrome, browserVersion: 130.0.6723.59, chrome: {chromedriverVersion: 130.0.6723.58 (3a50e012e4c9..., userDataDir: C:\Windows\SystemTemp\scope...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:49840}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(pac: http://127.0.0.1..., setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: cb7fd4aa71aa40269f8838ad5e422bef
-[DEBUG] 2026-12-19 18:30:14.142 [pdut-automation-7ef9b258-1954-4120-8e33-f197112f2f40] WebManager:73 -  Selenium before Signing Out
-[WARN ] 2026-12-19 18:30:17.615 [pdut-automation-7ef9b258-1954-4120-8e33-f197112f2f40] WebManager:480 -  PDUT login via Optum-Stage tunnel failed; retrying with Optum-Prd tunnel...
-[DEBUG] 2026-12-19 18:30:17.615 [pdut-automation-7ef9b258-1954-4120-8e33-f197112f2f40] WebManager:447 -  initPdutBrowser - Initializing SAUCECHROME driver for PDUTSUBMITQUERY
-[DEBUG] 2026-12-19 18:30:25.233 [pdut-automation-7ef9b258-1954-4120-8e33-f197112f2f40] MyDriver:357 -  SAUCECHROME - New driver is initialized
-[INFO ] 2026-12-19 18:30:31.288 [pdut-automation-7ef9b258-1954-4120-8e33-f197112f2f40] WebManager:495 -  signInToPdut - Landed on URL: https://authgateway1-stg.entiam.uhg.com/as/rbRJb8UhbI/resume/as/authorization.ping | Title:  | HTTPStatus: 401
+package com.optum.cirrus.member.tdmdss.member.selenium;
+
+import org.apache.commons.lang3.StringUtils;
+import com.optum.cirrus.member.tdmdss.core.config.SessionCred;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.edge.EdgeOptions;
+import org.openqa.selenium.remote.RemoteWebDriver;
+import org.springframework.beans.factory.annotation.Value;
+
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.util.HashMap;
+import java.util.Map;
+
+public class MyDriver {
+    @Value("${edgeCloudOptionsUserName}")
+    public String edgeCloudOptionsUserName;
+
+    @Value("${edgeCloudOptionsAccessKey}")
+    public String edgeCloudOptionsAccessKey;
+
+    private static final Logger logger = LogManager.getLogger(MyDriver.class.getName());
+    
+    private static String SAUCELAB_URL_RAJESH = "https://rkuma33:8bf16074-0ce8-463b-b30d-c842b426663f@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_SOUMYA = "https://sso-optum-soumya_r_pati:0af3e18d-6b1d-452b-abaa-099583856c0e@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_MATT = "https://sso-optum-mdadmun:c96eb984-05be-4202-a3fd-83223aea711c@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_KATYA = "https://sso-optum-katsiaryna.yatsynovich:f5517ec0-dee5-4d9f-83b5-6c826b0b7b24@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_IRINA = "https://sso-optum-irina.semeniuk:5168000e-47a9-4156-a84a-d09693f176cf@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_NIKHILESH = "https://sso-optum-nikhilesh_macherla:028ed1ea-7f46-4da6-a8fe-e56b1d272a82@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_NIRDOSH = "https://sso-optum-nirdosh_mishra:9cdf8a72-a189-4100-bcdb-f0f9d32d9f0b@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_KEERTHANA = "https://sso-optum-keerthana_m:a2c67db2-2904-44a2-a585-c6a52c6270bc@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_PANNI = "https://pasmann:3320a0aa-c848-4aa7-877c-1f1c1cc3ea72@ondemand.us-west-1.saucelabs.com/wd/hub";
+    private static String SAUCELAB_URL_HAMAD = "https://sso-optum-hamad_hampi:c92ad661-0bf5-4770-bf5a-e26e061f3ac2@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_STEPH = "https://sso-optum-steph_steele:5e80a0d0-bc9f-4d00-a426-54b5017881cf@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_JORDAN = "https://sso-optum-jordan_l_olson:5ecff67c-1b54-4a4c-8814-d7f1be620984@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_CRYSTAL = "https://sso-optum-crystal_scipione:67f2acd5-2d71-4c06-b113-55622ca0cc94@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_ROBINSON = "https://sso-optum-srobi60:5aa3af3d-a7e2-4d80-a189-b0a183ac00c5@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_PETER = "https://sso-optum-peroy:22b0c414-6adf-453d-b769-beeb324b647a@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_LISA = "https://sso-optum-ltatta:b2acf456-9d01-4d44-a114-858ec3a82546@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_RAJESHG = "https://sso-optum-gudla_rajesh:0c326d43-79df-4bcb-abf5-33e03044ff72@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_JULIE = "https://sso-optum-julie_a_haben:5d83f700-6d6f-463a-b8be-beacda79b877@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_BETH = "https://sso-optum-elarrabe:abfbb352-6164-4f4e-a8e1-df69eeba3dd2@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_KRISTY = "https://sso-optum-kristy.retchko:5311bcd7-286a-4c54-8528-ed59416499a4@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_VINCE = "https://sso-optum-vincent.asmann:f5bcde82-04fe-4802-8b5c-dc8a26e626e9@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_CARRIE = "https://sso-optum-carrie.vanveghel:a9835fd9-7eaf-4273-9eb8-e0e70fc50b8c@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_JULIE_L = "https://sso-optum-julie.legg:b3750ce9-61ff-4c7c-a52c-a3f7893ccf9c@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_GLADELENE = "https://sso-optum-gladelene.soriano:4ecb18f8-f6d4-459b-b3a0-d608b5e0d294@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_SHAYOUN = "https://sso-optum-shayon.barnes:b1952bd4-badd-4930-aaac-2bfb7ac8239a@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_BRITTANY = "https://sso-optum-brittany_jones1:0a1d24e9-10af-4ebd-8f51-7afab2916f4e@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_NIKKI = "https://sso-optum-nicole_stecroix:638f4395-1a31-4810-8545-b571dde62251@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_PRAVEEN = "https://sso-optum-praveen_sarai:9c397369-f8e0-4217-9ad9-3baa514bedb2@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_BHAVESH = "https://sso-optum-bhavesh_parmar:2f7ada32-b97a-4a57-b9b0-1176b974efca@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_PRIYANKA = "https://sso-optum-priyanka_nanda:f4c8bdfb-ddc5-4ad7-9f71-5bed5bc95741@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_ABHIK = "https://sso-optum-abhik_patra:e0a2e245-a829-4ca4-925b-e0b94858529f@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_JESSICA = "https://sso-optum-jessica_goldthwaite:10bb0f42-3f13-4af7-a2af-8d86d060afb5@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_CHRISTY = "https://sso-optum-christy_laanonh:1b3b80fc-c5ca-4d3b-934d-317fd9b19d0e@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_TIFFANY = "https://sso-optum-tiffany.lecuyer:76309b0f-3fcc-47e0-b696-0310c20c728b@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_CLARE = "https://sso-optum-clare.howard:2e09556a-7888-404c-82c2-432b60fd4a00@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_PAT = "https://sso-optum-patricia_fabian:8d3111b5-78d8-43a6-be14-594ef664eeb4@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_DITURIE = "https://sso-optum-diturie_halilaj:a35ce513-3475-4b8a-a0bf-3f23deb62402@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_IAN = "https://sso-optum-ian.t.hill:49ce0f5e-12ac-4688-84ec-1252c10eb7de@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_AIDEN = "https://sso-optum-aiden_masson:8fc053d7-df16-45e4-b0ed-11c981bbdb8b@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_A_BRITTANY = "https://sso-optum-brittany_alden:bc195edc-b65e-405a-9b31-28db6f3b8bc5@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_K_CARRIE = "https://sso-optum-carrieann_kimball:f4fba764-460a-4900-9479-fe9bc69869d8@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_ELLEN = "https://sso-optum-ewait:498851ad-c21d-4ba1-931b-38f4ebded2a5@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_VISHI = "https://sso-optum-vishwajeet.bhabra:a3c953a6-df48-48fa-b923-4b5681ae1955@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_PRADEEP = "https://sso-optum-pradeep_swain:35a03d81-db67-431b-acd2-bd0698cec855@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_NATALY = "https://sso-optum-nataly_reyes:091d15d4-71cc-4388-9cba-f63142b0d3f5@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_KRISTEN = "https://sso-optum-kristen_treml:686c4429-24c1-4bfb-8ad3-bda5574497bd@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_ALEX = "https://sso-optum-alexechen3:b32367e6-932a-4d2b-9b3b-29d6c609d72f@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_ALBERT = "https://sso-optum-albert_colon:543136ba-cb2c-4b33-a937-327b2175fe0e@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_BRIDGETTE = "https://sso-optum-bstone9:aa47ee1f-d13d-49b4-b0c3-2a6e66e8c797@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_SHASHANK = "https://sso-optum-shashank_sharma730:78f31b90-aea4-4806-8f88-c7331965ad30@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_AMY = "https://sso-optum-agioseffi:633538c5-817e-44a1-ab01-f2023ae452fd@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_SANTOSH = "https://sso-optum1-santosh_kumar4:b787035d-0554-4320-9cbe-8804b6885225@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_BHUSHAN = "https://sso-optum1-bhushan.thorat:31dfec45-3c4e-44a0-9bd3-e7acce974e6c@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_SHEELA = "https://sso-optum1-sheela_atmakur:74a63bda-2d71-4121-91a3-0a744bcb8a93@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_SRILEKHA = "https://sso-optum1-srilekha_tripathy:4c5c55f9-9f0a-46ba-80ee-3f4d7f0274bd@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_AVINASH = "https://sso-optum1-avinash_pathak:918bca45-6bfd-492e-a35d-f2a08dfbbd52@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_PRAJWALA = "https://sso-optum1-prajwala_panguluri:56df6cf8-09c0-4a69-b949-f5671408888c@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_SUMIT = "https://sso-sumit_bansal-337f6:ac06dcd1-4423-422b-9f6d-5b7d4922e957@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_CHRISTINE = "https://sso-christine_franks-4f660:da3f6742-6d4d-4955-8dd5-09470069a391@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_JAEL = "https://sso-jael_collins-369ac:2ace7f13-c821-435c-b6de-d35fc50a5308@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    private static String SAUCELAB_URL_DANIEL = "https://sso-optum-daniel_phung:50ee0995-1ce9-49e6-83f9-8da25cabcb5c@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+
+    public WebDriver getDeviceDriver(String browserName, SessionCred cred) {
+        if (StringUtils.isBlank(cred.getPlatform())) return null;
+        String url = getUrl(cred.getUsername());
+        String jobName = "DSS_" + cred.getPlatform() + "_" + cred.getUsername() + "_Suite";
+        
+        return getDriver(browserName, url, jobName);
+    }
+
+    public WebDriver getDeviceDriver(String browserName, SessionCred cred, String utilName) {
+        if (StringUtils.isBlank(cred.getPlatform())) return null;
+        String url = getUrl(cred.getUsername());
+        String jobName = "DSS_" + cred.getPlatform() + "_" + cred.getUsername()+ "_" + utilName + "_Suite";
+
+        return getDriver(browserName, url, jobName);
+    }
+
+    private String getUrl(String username) {
+        String url = null;
+        switch (username.toLowerCase()) {
+            case "rkuma33" :
+                url = SAUCELAB_URL_RAJESH;
+                break;
+            case "mdadmun":
+                url = SAUCELAB_URL_MATT;
+                break;
+            case "jbuckle":
+                url = SAUCELAB_URL_SOUMYA;
+                break;
+            case "creis":
+                url = SAUCELAB_URL_SOUMYA;
+                break;
+            case "spati":
+                url = SAUCELAB_URL_SOUMYA;
+                break;
+            case "pasmann":
+                url = SAUCELAB_URL_PANNI;
+                break;
+            case "kyatsyno":
+                url = SAUCELAB_URL_KATYA;
+                break;
+            case "km14":
+                url = SAUCELAB_URL_KEERTHANA;
+                break;
+            case "mnikhil2":
+                url = SAUCELAB_URL_NIKHILESH;
+                break;
+            case "nmishra4":
+                url = SAUCELAB_URL_NIRDOSH;
+                break;
+            case "hhampi":
+                url = SAUCELAB_URL_HAMAD;
+                break;
+            case "jolson11":
+                url = SAUCELAB_URL_JORDAN;
+                break;
+            case "ssteel8":
+                url = SAUCELAB_URL_STEPH;
+                break;
+            case "cscipion":
+                url = SAUCELAB_URL_CRYSTAL;
+                break;
+            case "srobi60":
+                url = SAUCELAB_URL_ROBINSON;
+                break;
+            case "proy1":
+                url = SAUCELAB_URL_PETER;
+                break;
+            case "ltatta":
+            case "dss_ltatta":
+            case "dss_ltatta@corpitsvcs.com":
+                url = SAUCELAB_URL_LISA;
+                break;
+            case "grajes12":
+                url = SAUCELAB_URL_RAJESHG;
+                break;
+            case "jhaben1":
+            case "dss_haben":
+            case "dss_haben@corpitsvcs.com":
+                url = SAUCELAB_URL_JULIE;
+                break;
+            case "elarrab":
+                url = SAUCELAB_URL_BETH;
+                break;
+            case "kretchk":
+                url = SAUCELAB_URL_KRISTY;
+                break;
+            case "vasmann":
+            case "dss_asmann1":
+            case "dss_asmann1@corpitsvcs.com":
+                url = SAUCELAB_URL_VINCE;
+                break;
+            case "cvanveg":
+                url = SAUCELAB_URL_CARRIE;
+                break;
+            case "jhill120":
+                url = SAUCELAB_URL_JULIE_L;
+                break;
+            case "gsorian3":
+                url = SAUCELAB_URL_GLADELENE;
+                break;
+            case "sbarne71":
+                url = SAUCELAB_URL_SHAYOUN;
+                break;
+            case "bjone221":
+                url = SAUCELAB_URL_BRITTANY;
+                break;
+            case "nstecro":
+                url = SAUCELAB_URL_NIKKI;
+                break;
+            case "psarai":
+                url = SAUCELAB_URL_PRAVEEN;
+                break;
+            case "bparmar1":
+                url = SAUCELAB_URL_BHAVESH;
+                break;
+            case "pnanda7":
+                url = SAUCELAB_URL_PRIYANKA;
+                break;
+            case "apatra21":
+                url = SAUCELAB_URL_ABHIK;
+                break;
+            case "jlindley":
+                url = SAUCELAB_URL_JESSICA;
+                break;
+            case "claanonh":
+                url = SAUCELAB_URL_CHRISTY;
+                break;
+            case "tlecuyer":
+                url = SAUCELAB_URL_TIFFANY;
+                break;
+            case "chowar82":
+                url = SAUCELAB_URL_CLARE;
+                break;
+            case "pfabian1":
+                url = SAUCELAB_URL_PAT;
+                break;
+            case "dhalilaj":
+                url = SAUCELAB_URL_DITURIE;
+                break;
+            case "ihill2":
+                url = SAUCELAB_URL_IAN;
+                break;
+            case "amasson":
+                url = SAUCELAB_URL_AIDEN;
+                break;
+            case "bprudho":
+                url = SAUCELAB_URL_A_BRITTANY;
+                break;
+            case "clalmon":
+            case "dss_kimball":
+            case "dss_kimball@corpitsvcs.com":
+                url = SAUCELAB_URL_K_CARRIE;
+                break;
+            case "ktreml":
+                url = SAUCELAB_URL_KRISTEN;
+                break;
+            case "nreyes38":
+                url = SAUCELAB_URL_NATALY;
+                break;
+            case "ewait":
+                url = SAUCELAB_URL_ELLEN;
+                break;
+            case "vbhabra":
+                url = SAUCELAB_URL_VISHI;
+                break;
+            case "pswain4":
+                url = SAUCELAB_URL_PRADEEP;
+                break;
+            case "achen41":
+                url = SAUCELAB_URL_ALEX;
+                break;
+            case "acolonj":
+            case "dss_colon":
+            case "dss_colon@corpitsvcs.com":
+                url = SAUCELAB_URL_ALBERT;
+                break;
+            case "bstone9":
+            case "dss_stone":
+            case "dss_stone@corpitsvcs.com":
+                url = SAUCELAB_URL_BRIDGETTE;
+                break;
+            case "acolumb":
+            case "dss_gioseffi":
+            case "dss_gioseffi@corpitsvcs.com":
+                url = SAUCELAB_URL_AMY;
+                break;
+            case "sshar730":
+                url = SAUCELAB_URL_SHASHANK;
+                break;
+            case "skum199":
+                url = SAUCELAB_URL_SANTOSH;
+                break;
+            case "bthorat":
+                url = SAUCELAB_URL_BHUSHAN;
+                break;
+            case "satmaku":
+                url = SAUCELAB_URL_SHEELA;
+                break;
+            case "stripa45":
+                url = SAUCELAB_URL_SRILEKHA;
+                break;
+            case "apatha33":
+                url = SAUCELAB_URL_AVINASH;
+                break;
+            case "ppangulu":
+                url = SAUCELAB_URL_PRAJWALA;
+                break;
+            case "sbansa5":
+                url = SAUCELAB_URL_SUMIT;
+                break;
+            case "cfran23":
+            case "dss_franks":
+            case "dss_franks@corpitsvcs.com":
+                url = SAUCELAB_URL_CHRISTINE;
+                break;
+            case "jvoda":
+            case "dss_collins":
+            case "dss_collins@corpitsvcs.com":
+                url = SAUCELAB_URL_JAEL;
+                break;
+            case "dphung2":
+                url = SAUCELAB_URL_DANIEL;
+                break;
+            default:
+                url = SAUCELAB_URL_IRINA;
+                break;
+        }
+        return url;
+    }
+
+    private WebDriver getDriver(String browserName, String url, String jobName) {
+        WebDriver driver = null;
+        switch (browserName) {
+            case "LOCALCHROME":
+                System.setProperty("webdriver.chrome.driver", "/Users/irina.semeniuk@optum.com/Downloads/move-util/chromedriver");
+                //System.setProperty("webdriver.chrome.driver", "C:\\Users\\psarai\\Desktop\\SeleniumHomeDriver/chromedriver.exe");
+                //System.setProperty("webdriver.chrome.driver", "C:\\Users\\km14\\test\\Chrome89/chromedriver.exe");
+                //System.setProperty("webdriver.chrome.driver", "C:\\Users\\isemeniu\\Documents\\chromedriver_win32/chromedriver.exe");
+                //System.setProperty("webdriver.chrome.driver", "C:\\Users\\apatra21\\Desktop\\chromedriver-win64\\chromedriver-win64/chromedriver.exe");
+                ChromeOptions co = new ChromeOptions();
+                co.addArguments("–no-sandbox");
+                co.addArguments("–disable-dev-shm-usage");
+                co.setExperimentalOption("useAutomationExtension", false);
+                co.addArguments("test-type=browser");
+                co.addArguments("--remote-allow-origins=*");
+                co.addArguments("--disable-cache");
+                driver = new ChromeDriver(co);
+                //logger.debug("CHROME109 - New driver is initialized ");
+                break;
+            case "SAUCECHROME":
+                ChromeOptions chromebrowserOptions = new ChromeOptions();
+                chromebrowserOptions.setPlatformName("Windows 10");
+                chromebrowserOptions.setBrowserVersion("130.0");
+                chromebrowserOptions.setCapability("acceptInsecureCerts", true);
+                chromebrowserOptions.addArguments("--disable-cache");
+                Map<String, Object> chromeCloudOptions = new HashMap<>();
+                chromeCloudOptions.put("ms:edgeOptions:maxDuration",10800);
+                chromeCloudOptions.put("name", jobName);
+                chromeCloudOptions.put("parentTunnel", "optumtest");
+                chromeCloudOptions.put("tunnelIdentifier", "Optum-Prd");
+                chromeCloudOptions.put("idleTimeout", "600");
+                chromeCloudOptions.put("commandTimeout", "600");
+                chromeCloudOptions.put("screenResolution", "1600x1200");
+                chromeCloudOptions.put("public", "public restricted");
+                chromebrowserOptions.setCapability("sauce:options", chromeCloudOptions);
+                try {
+                    driver = new RemoteWebDriver(new URL(url), chromebrowserOptions);
+                    logger.debug("SAUCECHROME - New driver is initialized ");
+                } catch (MalformedURLException e) {
+                    logger.fatal("MalformedURLException Occurred:: " + e.getMessage());
+                }
+                break;
+            case "SAUCECHROME_PDUT":
+                ChromeOptions pdutChromeOptions = new ChromeOptions();
+                pdutChromeOptions.setPlatformName("Windows 10");
+                pdutChromeOptions.setBrowserVersion("130.0");
+                pdutChromeOptions.setCapability("acceptInsecureCerts", true);
+                pdutChromeOptions.addArguments("--disable-cache");
+                pdutChromeOptions.addArguments("--auth-server-allowlist=_");
+                pdutChromeOptions.addArguments("--user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36");
+                Map<String, Object> pdutChromeCloudOptions = new HashMap<>();
+                pdutChromeCloudOptions.put("maxDuration", 10800);
+                pdutChromeCloudOptions.put("name", jobName);
+                pdutChromeCloudOptions.put("tunnelOwner", "optumtest");
+                pdutChromeCloudOptions.put("tunnelName", "Optum-Prd");
+                pdutChromeCloudOptions.put("idleTimeout", "600");
+                pdutChromeCloudOptions.put("commandTimeout", "600");
+                pdutChromeCloudOptions.put("screenResolution", "1600x1200");
+                pdutChromeCloudOptions.put("public", "public restricted");
+                pdutChromeOptions.setCapability("sauce:options", pdutChromeCloudOptions);
+                try {
+                    driver = new RemoteWebDriver(new URL(url), pdutChromeOptions);
+                    logger.debug("SAUCECHROME_PDUT - New driver is initialized ");
+                } catch (Exception e) {
+                    logger.fatal("SAUCECHROME_PDUT Error:: " + e.getMessage());
+                }
+                break;
+            case "SAUCECHROME_STAGE":
+                ChromeOptions stageChromeOptions = new ChromeOptions();
+                stageChromeOptions.setPlatformName("Windows 10");
+                stageChromeOptions.setBrowserVersion("130.0");
+                stageChromeOptions.setCapability("acceptInsecureCerts", true);
+                stageChromeOptions.addArguments("--disable-cache");
+                stageChromeOptions.addArguments("--auth-server-allowlist=_");
+                stageChromeOptions.addArguments("--user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36");
+                Map<String, Object> stageChromeCloudOptions = new HashMap<>();
+                stageChromeCloudOptions.put("maxDuration", 10800);
+                stageChromeCloudOptions.put("name", jobName);
+                stageChromeCloudOptions.put("tunnelOwner", "optumtest");
+                stageChromeCloudOptions.put("tunnelName", "Optum-Stage");
+                stageChromeCloudOptions.put("idleTimeout", "600");
+                stageChromeCloudOptions.put("commandTimeout", "600");
+                stageChromeCloudOptions.put("screenResolution", "1600x1200");
+                stageChromeCloudOptions.put("public", "public restricted");
+                stageChromeOptions.setCapability("sauce:options", stageChromeCloudOptions);
+                try {
+                    driver = new RemoteWebDriver(new URL(url), stageChromeOptions);
+                    logger.debug("SAUCECHROME_STAGE - New driver is initialized ");
+                } catch (Exception e) {
+                    logger.fatal("SAUCECHROME_STAGE Error:: " + e.getMessage());
+                }
+                break;
+            case "SAUCEEDGE":
+                EdgeOptions edgeBrowserOptions = new EdgeOptions();
+                edgeBrowserOptions.setPlatformName("Windows 11");
+                edgeBrowserOptions.setBrowserVersion("141.0");
+                //Added below line to allow job to run even with a non-valid certificate
+                edgeBrowserOptions.setCapability("acceptInsecureCerts", true);
+                Map<String, Object> edgeCloudOptions = new HashMap<>();
+                edgeCloudOptions.put("username", edgeCloudOptionsUserName == null ? System.getenv("edgeCloudOptionsUserName") : edgeCloudOptionsUserName);
+                edgeCloudOptions.put("accessKey", edgeCloudOptionsAccessKey == null ? System.getenv("edgeCloudOptionsAccessKey") : edgeCloudOptionsAccessKey);
+                edgeCloudOptions.put("screenResolution", "1280x1024");
+                edgeCloudOptions.put("maxDuration",10800);
+                edgeCloudOptions.put("name", jobName);
+                edgeCloudOptions.put("tunnelOwner", "optumtest");
+                edgeCloudOptions.put("tunnelName", "Optum-Prd");
+                edgeCloudOptions.put("idleTimeout", "600");
+                edgeCloudOptions.put("commandTimeout", "600");
+                edgeCloudOptions.put("public", "public restricted");
+                edgeBrowserOptions.addArguments("disable-features=SameSiteByDefaultCookies");
+                edgeBrowserOptions.setCapability("sauce:options", edgeCloudOptions);
+                try {
+                    driver = new RemoteWebDriver(new URL(url), edgeBrowserOptions);
+                } catch (Exception e) {
+                    logger.fatal("MalformedURLException Occurred:: " + e.getMessage());
+                    edgeCloudOptions.put("tunnelIdentifier", "Optum-Stage");
+                    edgeBrowserOptions.setCapability("sauce:options", edgeCloudOptions);
+                    try {
+                        driver = new RemoteWebDriver(new URL(url), edgeBrowserOptions);
+                    } catch (Exception e1) {
+                        logger.fatal("MalformedURLException Occurred:: " + e1.getMessage());
+                    }
+                }
+                break;
+            default:
+                logger.error("Could not initialize driver. Browser not defined ");
+        }
+        return driver;
+    }
+}
