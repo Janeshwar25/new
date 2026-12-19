@@ -1,0 +1,324 @@
+{
+    "title": "pdutchrome",
+    "steps": [
+        {
+            "type": "setViewport",
+            "width": 495,
+            "height": 722,
+            "deviceScaleFactor": 1,
+            "isMobile": false,
+            "hasTouch": false,
+            "isLandscape": false
+        },
+        {
+            "type": "navigate",
+            "url": "chrome://new-tab-page/",
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "chrome://new-tab-page/",
+                    "title": "New Tab"
+                }
+            ]
+        },
+        {
+            "type": "navigate",
+            "url": "https://pdut-stage.optum.com/",
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "https://pdut-stage.optum.com/",
+                    "title": "PDUT 2.0"
+                }
+            ]
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "header > div"
+                ],
+                [
+                    "xpath///*[@id=\"react-root\"]/div/header/div"
+                ],
+                [
+                    "pierce/header > div"
+                ]
+            ],
+            "offsetY": 62,
+            "offsetX": 338
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "li:nth-of-type(4) div.MuiListItemText-root > span"
+                ],
+                [
+                    "xpath///*[@id=\"react-root\"]/div/main/div/div/div/div/ul/li[4]/a/div[2]/span"
+                ],
+                [
+                    "pierce/li:nth-of-type(4) div.MuiListItemText-root > span"
+                ],
+                [
+                    "text/Submit Query"
+                ]
+            ],
+            "offsetY": 22.04998779296875,
+            "offsetX": 107.92499542236328
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Select PDUT Application"
+                ],
+                [
+                    "#grouped-demo"
+                ],
+                [
+                    "xpath///*[@id=\"grouped-demo\"]"
+                ],
+                [
+                    "pierce/#grouped-demo"
+                ]
+            ],
+            "offsetY": 17.274993896484375,
+            "offsetX": 197.19998168945312
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#grouped-demo-option-7"
+                ],
+                [
+                    "xpath///*[@id=\"grouped-demo-option-7\"]"
+                ],
+                [
+                    "pierce/#grouped-demo-option-7"
+                ]
+            ],
+            "offsetY": 10.787506103515625,
+            "offsetX": 139.60000610351562
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/ServiceNow Ticket"
+                ],
+                [
+                    "#ticket-id-input"
+                ],
+                [
+                    "xpath///*[@id=\"ticket-id-input\"]"
+                ],
+                [
+                    "pierce/#ticket-id-input"
+                ]
+            ],
+            "offsetY": 27.8125,
+            "offsetX": 28.199981689453125
+        },
+        {
+            "type": "change",
+            "value": "NA",
+            "selectors": [
+                [
+                    "aria/ServiceNow Ticket"
+                ],
+                [
+                    "#ticket-id-input"
+                ],
+                [
+                    "xpath///*[@id=\"ticket-id-input\"]"
+                ],
+                [
+                    "pierce/#ticket-id-input"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Business Justification[role=\"textbox\"]"
+                ],
+                [
+                    "#\\:r2d\\:"
+                ],
+                [
+                    "xpath///*[@id=\":r2d:\"]"
+                ],
+                [
+                    "pierce/#\\:r2d\\:"
+                ]
+            ],
+            "offsetY": 7.625,
+            "offsetX": 39.199981689453125
+        },
+        {
+            "type": "change",
+            "value": "NA",
+            "selectors": [
+                [
+                    "aria/Business Justification[role=\"textbox\"]"
+                ],
+                [
+                    "#\\:r2d\\:"
+                ],
+                [
+                    "xpath///*[@id=\":r2d:\"]"
+                ],
+                [
+                    "pierce/#\\:r2d\\:"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#scripts-input-textarea"
+                ],
+                [
+                    "xpath///*[@id=\"scripts-input-textarea\"]"
+                ],
+                [
+                    "pierce/#scripts-input-textarea"
+                ]
+            ],
+            "offsetY": 37.512481689453125,
+            "offsetX": 83.60000610351562
+        },
+        {
+            "type": "change",
+            "value": "UPDATE benefitPlan SET benPlanEffDate = '2024-01-01', benPlanExpDate = '9999-12-31' WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A' AND benPlanEffDate \n> '2024-01-01';\nUPDATE carrierlobplan SET effectiveDate = '2024-01-01' , expirationDate = '9999-12-31' WHERE planId IN ('MNS0300229') AND effectiveDate > '2024-01-01';\nUPDATE benefitPlanTradingPartner SET effectiveDate = '2024-01-01', expirationDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND effectiveDate > '2024-01-01';\nUPDATE beneMaxPeriod SET maximumEffDate = '2024-01-01' , maximumExpDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND maximumEffDate > '2024-01-01';\nUPDATE benedeductibleperiod SET deductibleEffDate = '2024-01-01', deductibleExpDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND deductibleEffDate > '2024-01-01';\nUPDATE beneplanaddress SET effectiveDate = '2024-01-01', expirationDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND effectiveDate > '2024-01-01';\nUPDATE beneNetworkSched SET beneNetworkSchedEffDate = '2024-01-01', beneNetworkSchedExpDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND beneNetworkSchedEffDate > '2024-01-01';\nUPDATE benePlanPhoneNumber SET effectiveDate = '2024-01-01', expirationDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND effectiveDate > '2024-01-01';\nUPDATE benePlanRelationship SET effectiveDate = '2024-01-01', expirationDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND effectiveDate > '2024-01-01';\nUPDATE benePlanSettings SET benPlanEffDate = '2024-01-01', benPlanExpDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND benPlanEffDate > '2024-01-01';\nUPDATE beneStoplossOOPPeriod SET stoplossOOPEffDate = '2024-01-01', stoplossOOPExpDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND stoplossOOPEffDate > '2024-01-01';\nUPDATE beneExternalID SET externalIDEffDate = '2024-01-01', externalIDExpDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND externalIDEffDate > '2024-01-01';\n",
+            "selectors": [
+                [
+                    "#scripts-input-textarea"
+                ],
+                [
+                    "xpath///*[@id=\"scripts-input-textarea\"]"
+                ],
+                [
+                    "pierce/#scripts-input-textarea"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/​ Generate Rollback"
+                ],
+                [
+                    "div.css-0 button"
+                ],
+                [
+                    "xpath///*[@id=\"react-root\"]/div/main/div/main/div[2]/div/div[2]/div[2]/div[4]/div/div[3]/div[1]/div/button"
+                ],
+                [
+                    "pierce/div.css-0 button"
+                ],
+                [
+                    "text/Generate Rollback"
+                ]
+            ],
+            "offsetY": 11.762481689453125,
+            "offsetX": 72.19998168945312
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "button.css-smcbq6 > svg"
+                ],
+                [
+                    "xpath///*[@id=\"react-root\"]/div/main/div/main/div[2]/div/div[2]/div[2]/div[5]/button[1]/svg"
+                ],
+                [
+                    "pierce/button.css-smcbq6 > svg"
+                ]
+            ],
+            "offsetY": 5.17498779296875,
+            "offsetX": 13.875
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/YES"
+                ],
+                [
+                    "div.MuiDialog-root button.MuiButton-outlined"
+                ],
+                [
+                    "xpath//html/body/div[2]/div[3]/div/div[2]/button[1]"
+                ],
+                [
+                    "pierce/div.MuiDialog-root button.MuiButton-outlined"
+                ]
+            ],
+            "offsetY": 22.125,
+            "offsetX": 46.399993896484375
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/OK"
+                ],
+                [
+                    "div.MuiDialog-root button"
+                ],
+                [
+                    "xpath//html/body/div[2]/div[3]/div/div[2]/button"
+                ],
+                [
+                    "pierce/div.MuiDialog-root button"
+                ],
+                [
+                    "text/ok"
+                ]
+            ],
+            "offsetY": 6.875,
+            "offsetX": 65.11248779296875
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Execute Query"
+                ],
+                [
+                    "main li:nth-of-type(5) > a"
+                ],
+                [
+                    "xpath///*[@id=\"react-root\"]/div/main/div/div/div/div/ul/li[5]/a"
+                ],
+                [
+                    "pierce/main li:nth-of-type(5) > a"
+                ]
+            ],
+            "offsetY": 43,
+            "offsetX": 196
+        }
+    ]
+}
