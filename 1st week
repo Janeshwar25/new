@@ -2,421 +2,687 @@ package com.optum.cirrus.member.tdmdss.member.selenium;
 
 import org.apache.commons.lang3.StringUtils;
 import com.optum.cirrus.member.tdmdss.core.config.SessionCred;
+import com.optum.cirrus.member.tdmdss.core.config.VulnerabilityScan;
+import com.optum.cirrus.member.tdmdss.member.enums.SeleniumJobName;
+import com.optum.cirrus.member.tdmdss.member.model.input.membergroup.obmMemberGroupAutomation.OBMLogInPage;
+import com.optum.cirrus.member.tdmdss.member.safes.selenium.SafesLoginPage;
+import com.optum.cirrus.member.tdmdss.member.selenium.pages.ICUESignInPage;
+import com.optum.cirrus.member.tdmdss.member.selenium.pages.SSOSignInPage;
+import com.optum.cirrus.member.tdmdss.member.selenium.pages.surest.SurestLoginPage;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.edge.EdgeOptions;
-import org.openqa.selenium.remote.RemoteWebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.springframework.beans.factory.annotation.Value;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.net.MalformedURLException;
-import java.net.URL;
+import java.time.Duration;
+import java.util.Base64;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
-public class MyDriver {
-    @Value("${edgeCloudOptionsUserName}")
-    public String edgeCloudOptionsUserName;
+public class WebManager {
+    @Value("${surest_login_username}")
+    public String surest_login_username;
 
-    @Value("${edgeCloudOptionsAccessKey}")
-    public String edgeCloudOptionsAccessKey;
+    @Value("${surest_login_password}")
+    public String surest_login_password;
+    @Value("${tdeg_obm_db}")
+    public String tdeg_obm_db ;
+    @Value("${tdeg_obm_pass}")
+    public String tdeg_obm_pass;
 
-    private static final Logger logger = LogManager.getLogger(MyDriver.class.getName());
-    
-    private static String SAUCELAB_URL_RAJESH = "https://rkuma33:8bf16074-0ce8-463b-b30d-c842b426663f@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_SOUMYA = "https://sso-optum-soumya_r_pati:0af3e18d-6b1d-452b-abaa-099583856c0e@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_MATT = "https://sso-optum-mdadmun:c96eb984-05be-4202-a3fd-83223aea711c@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_KATYA = "https://sso-optum-katsiaryna.yatsynovich:f5517ec0-dee5-4d9f-83b5-6c826b0b7b24@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_IRINA = "https://sso-optum-irina.semeniuk:5168000e-47a9-4156-a84a-d09693f176cf@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_NIKHILESH = "https://sso-optum-nikhilesh_macherla:028ed1ea-7f46-4da6-a8fe-e56b1d272a82@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_NIRDOSH = "https://sso-optum-nirdosh_mishra:9cdf8a72-a189-4100-bcdb-f0f9d32d9f0b@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_KEERTHANA = "https://sso-optum-keerthana_m:a2c67db2-2904-44a2-a585-c6a52c6270bc@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_PANNI = "https://pasmann:3320a0aa-c848-4aa7-877c-1f1c1cc3ea72@ondemand.us-west-1.saucelabs.com/wd/hub";
-    private static String SAUCELAB_URL_HAMAD = "https://sso-optum-hamad_hampi:c92ad661-0bf5-4770-bf5a-e26e061f3ac2@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_STEPH = "https://sso-optum-steph_steele:5e80a0d0-bc9f-4d00-a426-54b5017881cf@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_JORDAN = "https://sso-optum-jordan_l_olson:5ecff67c-1b54-4a4c-8814-d7f1be620984@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_CRYSTAL = "https://sso-optum-crystal_scipione:67f2acd5-2d71-4c06-b113-55622ca0cc94@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_ROBINSON = "https://sso-optum-srobi60:5aa3af3d-a7e2-4d80-a189-b0a183ac00c5@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_PETER = "https://sso-optum-peroy:22b0c414-6adf-453d-b769-beeb324b647a@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_LISA = "https://sso-optum-ltatta:b2acf456-9d01-4d44-a114-858ec3a82546@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_RAJESHG = "https://sso-optum-gudla_rajesh:0c326d43-79df-4bcb-abf5-33e03044ff72@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_JULIE = "https://sso-optum-julie_a_haben:5d83f700-6d6f-463a-b8be-beacda79b877@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_BETH = "https://sso-optum-elarrabe:abfbb352-6164-4f4e-a8e1-df69eeba3dd2@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_KRISTY = "https://sso-optum-kristy.retchko:5311bcd7-286a-4c54-8528-ed59416499a4@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_VINCE = "https://sso-optum-vincent.asmann:f5bcde82-04fe-4802-8b5c-dc8a26e626e9@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_CARRIE = "https://sso-optum-carrie.vanveghel:a9835fd9-7eaf-4273-9eb8-e0e70fc50b8c@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_JULIE_L = "https://sso-optum-julie.legg:b3750ce9-61ff-4c7c-a52c-a3f7893ccf9c@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_GLADELENE = "https://sso-optum-gladelene.soriano:4ecb18f8-f6d4-459b-b3a0-d608b5e0d294@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_SHAYOUN = "https://sso-optum-shayon.barnes:b1952bd4-badd-4930-aaac-2bfb7ac8239a@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_BRITTANY = "https://sso-optum-brittany_jones1:0a1d24e9-10af-4ebd-8f51-7afab2916f4e@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_NIKKI = "https://sso-optum-nicole_stecroix:638f4395-1a31-4810-8545-b571dde62251@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_PRAVEEN = "https://sso-optum-praveen_sarai:9c397369-f8e0-4217-9ad9-3baa514bedb2@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_BHAVESH = "https://sso-optum-bhavesh_parmar:2f7ada32-b97a-4a57-b9b0-1176b974efca@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_PRIYANKA = "https://sso-optum-priyanka_nanda:f4c8bdfb-ddc5-4ad7-9f71-5bed5bc95741@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_ABHIK = "https://sso-optum-abhik_patra:e0a2e245-a829-4ca4-925b-e0b94858529f@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_JESSICA = "https://sso-optum-jessica_goldthwaite:10bb0f42-3f13-4af7-a2af-8d86d060afb5@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_CHRISTY = "https://sso-optum-christy_laanonh:1b3b80fc-c5ca-4d3b-934d-317fd9b19d0e@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_TIFFANY = "https://sso-optum-tiffany.lecuyer:76309b0f-3fcc-47e0-b696-0310c20c728b@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_CLARE = "https://sso-optum-clare.howard:2e09556a-7888-404c-82c2-432b60fd4a00@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_PAT = "https://sso-optum-patricia_fabian:8d3111b5-78d8-43a6-be14-594ef664eeb4@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_DITURIE = "https://sso-optum-diturie_halilaj:a35ce513-3475-4b8a-a0bf-3f23deb62402@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_IAN = "https://sso-optum-ian.t.hill:49ce0f5e-12ac-4688-84ec-1252c10eb7de@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_AIDEN = "https://sso-optum-aiden_masson:8fc053d7-df16-45e4-b0ed-11c981bbdb8b@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_A_BRITTANY = "https://sso-optum-brittany_alden:bc195edc-b65e-405a-9b31-28db6f3b8bc5@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_K_CARRIE = "https://sso-optum-carrieann_kimball:f4fba764-460a-4900-9479-fe9bc69869d8@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_ELLEN = "https://sso-optum-ewait:498851ad-c21d-4ba1-931b-38f4ebded2a5@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_VISHI = "https://sso-optum-vishwajeet.bhabra:a3c953a6-df48-48fa-b923-4b5681ae1955@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_PRADEEP = "https://sso-optum-pradeep_swain:35a03d81-db67-431b-acd2-bd0698cec855@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_NATALY = "https://sso-optum-nataly_reyes:091d15d4-71cc-4388-9cba-f63142b0d3f5@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_KRISTEN = "https://sso-optum-kristen_treml:686c4429-24c1-4bfb-8ad3-bda5574497bd@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_ALEX = "https://sso-optum-alexechen3:b32367e6-932a-4d2b-9b3b-29d6c609d72f@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_ALBERT = "https://sso-optum-albert_colon:543136ba-cb2c-4b33-a937-327b2175fe0e@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_BRIDGETTE = "https://sso-optum-bstone9:aa47ee1f-d13d-49b4-b0c3-2a6e66e8c797@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_SHASHANK = "https://sso-optum-shashank_sharma730:78f31b90-aea4-4806-8f88-c7331965ad30@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_AMY = "https://sso-optum-agioseffi:633538c5-817e-44a1-ab01-f2023ae452fd@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_SANTOSH = "https://sso-optum1-santosh_kumar4:b787035d-0554-4320-9cbe-8804b6885225@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_BHUSHAN = "https://sso-optum1-bhushan.thorat:31dfec45-3c4e-44a0-9bd3-e7acce974e6c@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_SHEELA = "https://sso-optum1-sheela_atmakur:74a63bda-2d71-4121-91a3-0a744bcb8a93@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_SRILEKHA = "https://sso-optum1-srilekha_tripathy:4c5c55f9-9f0a-46ba-80ee-3f4d7f0274bd@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_AVINASH = "https://sso-optum1-avinash_pathak:918bca45-6bfd-492e-a35d-f2a08dfbbd52@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_PRAJWALA = "https://sso-optum1-prajwala_panguluri:56df6cf8-09c0-4a69-b949-f5671408888c@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_SUMIT = "https://sso-sumit_bansal-337f6:ac06dcd1-4423-422b-9f6d-5b7d4922e957@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_CHRISTINE = "https://sso-christine_franks-4f660:da3f6742-6d4d-4955-8dd5-09470069a391@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_JAEL = "https://sso-jael_collins-369ac:2ace7f13-c821-435c-b6de-d35fc50a5308@ondemand.us-west-1.saucelabs.com:443/wd/hub";
-    private static String SAUCELAB_URL_DANIEL = "https://sso-optum-daniel_phung:50ee0995-1ce9-49e6-83f9-8da25cabcb5c@ondemand.us-west-1.saucelabs.com:443/wd/hub";
+    @Value("${safes_login_username}")
+    public String safes_login_username;
 
-    public WebDriver getDeviceDriver(String browserName, SessionCred cred) {
-        if (StringUtils.isBlank(cred.getPlatform())) return null;
-        String url = getUrl(cred.getUsername());
-        String jobName = "DSS_" + cred.getPlatform() + "_" + cred.getUsername() + "_Suite";
-        
-        return getDriver(browserName, url, jobName);
-    }
+    @Value("${safes_login_password}")
+    public String safes_login_password;
 
-    public WebDriver getDeviceDriver(String browserName, SessionCred cred, String utilName) {
-        if (StringUtils.isBlank(cred.getPlatform())) return null;
-        String url = getUrl(cred.getUsername());
-        String jobName = "DSS_" + cred.getPlatform() + "_" + cred.getUsername()+ "_" + utilName + "_Suite";
+    @Value("${pdut_login_username:}")
+    public String pdut_login_username;
 
-        return getDriver(browserName, url, jobName);
-    }
+    @Value("${pdut_login_password:}")
+    public String pdut_login_password;
 
-    private String getUrl(String username) {
-        String url = null;
-        switch (username.toLowerCase()) {
-            case "rkuma33" :
-                url = SAUCELAB_URL_RAJESH;
-                break;
-            case "mdadmun":
-                url = SAUCELAB_URL_MATT;
-                break;
-            case "jbuckle":
-                url = SAUCELAB_URL_SOUMYA;
-                break;
-            case "creis":
-                url = SAUCELAB_URL_SOUMYA;
-                break;
-            case "spati":
-                url = SAUCELAB_URL_SOUMYA;
-                break;
-            case "pasmann":
-                url = SAUCELAB_URL_PANNI;
-                break;
-            case "kyatsyno":
-                url = SAUCELAB_URL_KATYA;
-                break;
-            case "km14":
-                url = SAUCELAB_URL_KEERTHANA;
-                break;
-            case "mnikhil2":
-                url = SAUCELAB_URL_NIKHILESH;
-                break;
-            case "nmishra4":
-                url = SAUCELAB_URL_NIRDOSH;
-                break;
-            case "hhampi":
-                url = SAUCELAB_URL_HAMAD;
-                break;
-            case "jolson11":
-                url = SAUCELAB_URL_JORDAN;
-                break;
-            case "ssteel8":
-                url = SAUCELAB_URL_STEPH;
-                break;
-            case "cscipion":
-                url = SAUCELAB_URL_CRYSTAL;
-                break;
-            case "srobi60":
-                url = SAUCELAB_URL_ROBINSON;
-                break;
-            case "proy1":
-                url = SAUCELAB_URL_PETER;
-                break;
-            case "ltatta":
-            case "dss_ltatta":
-            case "dss_ltatta@corpitsvcs.com":
-                url = SAUCELAB_URL_LISA;
-                break;
-            case "grajes12":
-                url = SAUCELAB_URL_RAJESHG;
-                break;
-            case "jhaben1":
-            case "dss_haben":
-            case "dss_haben@corpitsvcs.com":
-                url = SAUCELAB_URL_JULIE;
-                break;
-            case "elarrab":
-                url = SAUCELAB_URL_BETH;
-                break;
-            case "kretchk":
-                url = SAUCELAB_URL_KRISTY;
-                break;
-            case "vasmann":
-            case "dss_asmann1":
-            case "dss_asmann1@corpitsvcs.com":
-                url = SAUCELAB_URL_VINCE;
-                break;
-            case "cvanveg":
-                url = SAUCELAB_URL_CARRIE;
-                break;
-            case "jhill120":
-                url = SAUCELAB_URL_JULIE_L;
-                break;
-            case "gsorian3":
-                url = SAUCELAB_URL_GLADELENE;
-                break;
-            case "sbarne71":
-                url = SAUCELAB_URL_SHAYOUN;
-                break;
-            case "bjone221":
-                url = SAUCELAB_URL_BRITTANY;
-                break;
-            case "nstecro":
-                url = SAUCELAB_URL_NIKKI;
-                break;
-            case "psarai":
-                url = SAUCELAB_URL_PRAVEEN;
-                break;
-            case "bparmar1":
-                url = SAUCELAB_URL_BHAVESH;
-                break;
-            case "pnanda7":
-                url = SAUCELAB_URL_PRIYANKA;
-                break;
-            case "apatra21":
-                url = SAUCELAB_URL_ABHIK;
-                break;
-            case "jlindley":
-                url = SAUCELAB_URL_JESSICA;
-                break;
-            case "claanonh":
-                url = SAUCELAB_URL_CHRISTY;
-                break;
-            case "tlecuyer":
-                url = SAUCELAB_URL_TIFFANY;
-                break;
-            case "chowar82":
-                url = SAUCELAB_URL_CLARE;
-                break;
-            case "pfabian1":
-                url = SAUCELAB_URL_PAT;
-                break;
-            case "dhalilaj":
-                url = SAUCELAB_URL_DITURIE;
-                break;
-            case "ihill2":
-                url = SAUCELAB_URL_IAN;
-                break;
-            case "amasson":
-                url = SAUCELAB_URL_AIDEN;
-                break;
-            case "bprudho":
-                url = SAUCELAB_URL_A_BRITTANY;
-                break;
-            case "clalmon":
-            case "dss_kimball":
-            case "dss_kimball@corpitsvcs.com":
-                url = SAUCELAB_URL_K_CARRIE;
-                break;
-            case "ktreml":
-                url = SAUCELAB_URL_KRISTEN;
-                break;
-            case "nreyes38":
-                url = SAUCELAB_URL_NATALY;
-                break;
-            case "ewait":
-                url = SAUCELAB_URL_ELLEN;
-                break;
-            case "vbhabra":
-                url = SAUCELAB_URL_VISHI;
-                break;
-            case "pswain4":
-                url = SAUCELAB_URL_PRADEEP;
-                break;
-            case "achen41":
-                url = SAUCELAB_URL_ALEX;
-                break;
-            case "acolonj":
-            case "dss_colon":
-            case "dss_colon@corpitsvcs.com":
-                url = SAUCELAB_URL_ALBERT;
-                break;
-            case "bstone9":
-            case "dss_stone":
-            case "dss_stone@corpitsvcs.com":
-                url = SAUCELAB_URL_BRIDGETTE;
-                break;
-            case "acolumb":
-            case "dss_gioseffi":
-            case "dss_gioseffi@corpitsvcs.com":
-                url = SAUCELAB_URL_AMY;
-                break;
-            case "sshar730":
-                url = SAUCELAB_URL_SHASHANK;
-                break;
-            case "skum199":
-                url = SAUCELAB_URL_SANTOSH;
-                break;
-            case "bthorat":
-                url = SAUCELAB_URL_BHUSHAN;
-                break;
-            case "satmaku":
-                url = SAUCELAB_URL_SHEELA;
-                break;
-            case "stripa45":
-                url = SAUCELAB_URL_SRILEKHA;
-                break;
-            case "apatha33":
-                url = SAUCELAB_URL_AVINASH;
-                break;
-            case "ppangulu":
-                url = SAUCELAB_URL_PRAJWALA;
-                break;
-            case "sbansa5":
-                url = SAUCELAB_URL_SUMIT;
-                break;
-            case "cfran23":
-            case "dss_franks":
-            case "dss_franks@corpitsvcs.com":
-                url = SAUCELAB_URL_CHRISTINE;
-                break;
-            case "jvoda":
-            case "dss_collins":
-            case "dss_collins@corpitsvcs.com":
-                url = SAUCELAB_URL_JAEL;
-                break;
-            case "dphung2":
-                url = SAUCELAB_URL_DANIEL;
-                break;
-            default:
-                url = SAUCELAB_URL_IRINA;
-                break;
+    @Value("${sauce_login_username}")
+    public String sauce_login_username;
+
+    @Value("${sauce_login_password}")
+    public String sauce_login_password;
+
+    @Value("${SAUCELAB_NON_USER_IDS}")
+    public String sauceLoginCred;
+
+    private static final Logger logger = LogManager.getLogger(WebManager.class.getName());
+
+    public static final int WAIT_SEC = 100;
+
+    /**
+     * SET 'LOCALCHROME' if you want to run it from local
+     * <p>
+     * IF NOT SET 'SAUCECHROME' OR 'SAUCEEDGE'
+     */
+    public static String DSS_BROWSER = "SAUCEEDGE";
+
+
+    public static void logOut(WebDriver driver) {
+        logger.debug("Selenium before Signing Out");
+        if (driver != null) {
+            driver.quit();
+            driver = null;
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                //throw new RuntimeException(e);
+            }
         }
-        return url;
     }
 
-    private WebDriver getDriver(String browserName, String url, String jobName) {
+    public void sleep(int milSec) throws InterruptedException {
+        Thread.sleep(milSec);
+    }
+
+    public WebDriver loginToCirrus(SessionCred cred) {
+        WebDriver driver = initMyBrowser(cred);
+        if (driver == null) {
+            return null;
+        }
+        logger.debug("Selenium log in as - " + cred.getUsername() + "|platform - " + cred.getPlatform());
+        if (StringUtils.isBlank(cred.getPassword())) {
+            logger.error("Selenium exception - Password is null");
+            logOut(driver);
+            return null;
+        }
+        return signInToCirrus(cred, driver);
+    }
+
+    public WebDriver loginToCirrus(SessionCred cred, String utilName) {
+        WebDriver driver = initMyBrowser(cred, utilName);
+        if (driver == null) {
+            return null;
+        }
+        logger.debug("Selenium log in as - " + cred.getUsername() + "|platform - " + cred.getPlatform());
+        if (StringUtils.isBlank(cred.getPassword())) {
+            logger.error("Selenium exception - Password is null");
+            logOut(driver);
+            return null;
+        }
+        return signInToCirrus(cred, driver);
+    }
+
+    private WebDriver initMyBrowser(SessionCred cred) {
         WebDriver driver = null;
-        switch (browserName) {
-            case "LOCALCHROME":
-                System.setProperty("webdriver.chrome.driver", "/Users/irina.semeniuk@optum.com/Downloads/move-util/chromedriver");
-                //System.setProperty("webdriver.chrome.driver", "C:\\Users\\psarai\\Desktop\\SeleniumHomeDriver/chromedriver.exe");
-                //System.setProperty("webdriver.chrome.driver", "C:\\Users\\km14\\test\\Chrome89/chromedriver.exe");
-                //System.setProperty("webdriver.chrome.driver", "C:\\Users\\isemeniu\\Documents\\chromedriver_win32/chromedriver.exe");
-                //System.setProperty("webdriver.chrome.driver", "C:\\Users\\apatra21\\Desktop\\chromedriver-win64\\chromedriver-win64/chromedriver.exe");
-                ChromeOptions co = new ChromeOptions();
-                co.addArguments("–no-sandbox");
-                co.addArguments("–disable-dev-shm-usage");
-                co.setExperimentalOption("useAutomationExtension", false);
-                co.addArguments("test-type=browser");
-                co.addArguments("--remote-allow-origins=*");
-                co.addArguments("--disable-cache");
-                driver = new ChromeDriver(co);
-                //logger.debug("CHROME109 - New driver is initialized ");
-                break;
-            case "SAUCECHROME":
-                ChromeOptions chromebrowserOptions = new ChromeOptions();
-                chromebrowserOptions.setPlatformName("Windows 10");
-                chromebrowserOptions.setBrowserVersion("130.0");
-                chromebrowserOptions.setCapability("acceptInsecureCerts", true);
-                chromebrowserOptions.addArguments("--disable-cache");
-                Map<String, Object> chromeCloudOptions = new HashMap<>();
-                chromeCloudOptions.put("ms:edgeOptions:maxDuration",10800);
-                chromeCloudOptions.put("name", jobName);
-                chromeCloudOptions.put("parentTunnel", "optumtest");
-                chromeCloudOptions.put("tunnelIdentifier", "Optum-Prd");
-                chromeCloudOptions.put("idleTimeout", "600");
-                chromeCloudOptions.put("commandTimeout", "600");
-                chromeCloudOptions.put("screenResolution", "1600x1200");
-                chromeCloudOptions.put("public", "public restricted");
-                chromebrowserOptions.setCapability("sauce:options", chromeCloudOptions);
-                try {
-                    driver = new RemoteWebDriver(new URL(url), chromebrowserOptions);
-                    logger.debug("SAUCECHROME - New driver is initialized ");
-                } catch (MalformedURLException e) {
-                    logger.fatal("MalformedURLException Occurred:: " + e.getMessage());
-                }
-                break;
-            case "SAUCECHROME_STAGE":
-                ChromeOptions stageChromeOptions = new ChromeOptions();
-                stageChromeOptions.setPlatformName("Windows 10");
-                stageChromeOptions.setBrowserVersion("130.0");
-                stageChromeOptions.setCapability("acceptInsecureCerts", true);
-                stageChromeOptions.addArguments("--disable-cache");
-                Map<String, Object> stageChromeCloudOptions = new HashMap<>();
-                stageChromeCloudOptions.put("maxDuration", 10800);
-                stageChromeCloudOptions.put("name", jobName);
-                stageChromeCloudOptions.put("tunnelOwner", "optumtest");
-                stageChromeCloudOptions.put("tunnelName", "Optum-Stage");
-                stageChromeCloudOptions.put("idleTimeout", "600");
-                stageChromeCloudOptions.put("commandTimeout", "600");
-                stageChromeCloudOptions.put("screenResolution", "1600x1200");
-                stageChromeCloudOptions.put("public", "public restricted");
-                stageChromeOptions.setCapability("sauce:options", stageChromeCloudOptions);
-                try {
-                    driver = new RemoteWebDriver(new URL(url), stageChromeOptions);
-                    logger.debug("SAUCECHROME_STAGE - New driver is initialized ");
-                } catch (Exception e) {
-                    logger.fatal("SAUCECHROME_STAGE Error:: " + e.getMessage());
-                }
-                break;
-            case "SAUCEEDGE":
-                EdgeOptions edgeBrowserOptions = new EdgeOptions();
-                edgeBrowserOptions.setPlatformName("Windows 11");
-                edgeBrowserOptions.setBrowserVersion("141.0");
-                //Added below line to allow job to run even with a non-valid certificate
-                edgeBrowserOptions.setCapability("acceptInsecureCerts", true);
-                Map<String, Object> edgeCloudOptions = new HashMap<>();
-                edgeCloudOptions.put("username", edgeCloudOptionsUserName == null ? System.getenv("edgeCloudOptionsUserName") : edgeCloudOptionsUserName);
-                edgeCloudOptions.put("accessKey", edgeCloudOptionsAccessKey == null ? System.getenv("edgeCloudOptionsAccessKey") : edgeCloudOptionsAccessKey);
-                edgeCloudOptions.put("screenResolution", "1280x1024");
-                edgeCloudOptions.put("maxDuration",10800);
-                edgeCloudOptions.put("name", jobName);
-                edgeCloudOptions.put("tunnelOwner", "optumtest");
-                edgeCloudOptions.put("tunnelName", "Optum-Prd");
-                edgeCloudOptions.put("idleTimeout", "600");
-                edgeCloudOptions.put("commandTimeout", "600");
-                edgeCloudOptions.put("public", "public restricted");
-                edgeBrowserOptions.addArguments("disable-features=SameSiteByDefaultCookies");
-                edgeBrowserOptions.setCapability("sauce:options", edgeCloudOptions);
-                try {
-                    driver = new RemoteWebDriver(new URL(url), edgeBrowserOptions);
-                } catch (Exception e) {
-                    logger.fatal("MalformedURLException Occurred:: " + e.getMessage());
-                    edgeCloudOptions.put("tunnelIdentifier", "Optum-Stage");
-                    edgeBrowserOptions.setCapability("sauce:options", edgeCloudOptions);
-                    try {
-                        driver = new RemoteWebDriver(new URL(url), edgeBrowserOptions);
-                    } catch (Exception e1) {
-                        logger.fatal("MalformedURLException Occurred:: " + e1.getMessage());
-                    }
-                }
-                break;
-            default:
-                logger.error("Could not initialize driver. Browser not defined ");
+        try {
+            logger.debug("initMyBrowser - Initializing device driver");
+
+            MyDriver webManager = new MyDriver();
+            driver = webManager.getDeviceDriver(DSS_BROWSER, cred);
+            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(WAIT_SEC));
+
+            return driver;
+        } catch (Exception e) {
+            logger.error(cred.getLogPref() + "Error initializing device driver for - " + e.getMessage());
+            return driver;
         }
-        return driver;
+    }
+    private WebDriver initOBMBrowser(SessionCred cred) {
+        WebDriver driver = null;
+        try {
+            logger.debug(cred.getLogPref() + "initMyBrowser - Initializing device driver");
+
+            MyDriver webManager = new MyDriver();
+            driver = webManager.getDeviceDriver("SAUCECHROME", cred, "MG_OBM");
+            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(WAIT_SEC));
+
+            return driver;
+        } catch (Exception e) {
+            logger.error(cred.getLogPref() + "Error initializing device driver for - " + e.getMessage());
+            return driver;
+        }
+    }
+
+    private WebDriver initMyBrowser(SessionCred cred, String utilName) {
+        WebDriver driver = null;
+        try {
+            logger.debug("initMyBrowser - Initializing device driver for " + VulnerabilityScan.sanitize(utilName));
+
+            MyDriver webManager = new MyDriver();
+            driver = webManager.getDeviceDriver(DSS_BROWSER, cred, utilName);
+            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(WAIT_SEC));
+            driver.manage().deleteAllCookies();
+
+            return driver;
+        } catch (Exception e) {
+            logger.error(cred.getLogPref() + "Error initializing device driver for - " + e.getMessage());
+            return driver;
+        }
+    }
+
+    protected WebDriver signInToCirrus(SessionCred cred, WebDriver driver) {
+        String platform = cred.getPlatform().equalsIgnoreCase("Stage") ? "stg" : cred.getPlatform();
+
+         if ("dev".equalsIgnoreCase(cred.getPlatform()) || "dev".equalsIgnoreCase(cred.getPlatform())) {
+            // in SAUCELAB_NON_USER_IDS secrets we will have username (non user emai)l and password (non user) for users registered in SauceLab.
+            // if not, then we will use default non user credentials which is same for all users.
+             // Default credentials are not allowed for prod env.
+            Map<String, String> nonUserCredentials = getSauceLabLoginCredentials(cred);
+
+            if (nonUserCredentials == null) return null;
+
+            driver.manage().timeouts().implicitlyWait(WAIT_SEC, TimeUnit.SECONDS);
+            driver.get("https://cirrus-" + platform + ".optum.com/formBasedLogin.uhg");
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+            WebElement loginInput = wait.until(ExpectedConditions.elementToBeClickable(By.name("loginfmt")));
+            loginInput.clear();
+            loginInput.sendKeys(nonUserCredentials.get("username"));
+
+            WebElement submitBtn = wait.until(ExpectedConditions.elementToBeClickable(By.id("idSIButton9")));
+            submitBtn.click();
+
+            WebElement passwd = wait.until(ExpectedConditions.elementToBeClickable(By.name("passwd")));
+
+            passwd.sendKeys(nonUserCredentials.get("password"));
+
+            submitBtn = wait.until(ExpectedConditions.elementToBeClickable(By.id("idSIButton9")));
+             PageObject.sleep(1000);
+            submitBtn.click();
+            return driver;
+        } else {
+             if (cred.getPlatform().equalsIgnoreCase("prod"))
+                 driver.get("https://cirrus2.optum.com/formBasedLogin.uhg");
+             else
+                driver.get("https://cirrus-" + platform + ".optum.com/formBasedLogin.uhg");
+            try {
+                SSOSignInPage signIn = new SSOSignInPage(driver);
+                if (platform.equalsIgnoreCase("Master")  || platform.equalsIgnoreCase("stg"))
+                    driver.navigate().refresh();
+                if (!signIn.ssoSignIn(cred.getUsername(), cred.getPassword()))
+                    return null;
+                return driver;
+            } catch (NoSuchElementException e) {
+                logger.error("signInToMyCirrus Failed to sign in to Cirrus UI ::" + e.getMessage());
+                logOut(driver);
+                return null;
+            }
+        }
+    }
+
+    private Map<String, String> getSauceLabLoginCredentials(SessionCred cred) {
+        Map<String, String> credentials = new HashMap<>();
+            switch (cred.getUsername().toLowerCase()) {
+                case "dss_ltatta":
+                case "dss_ltatta@corpitsvcs.com":
+                case "dss_stone":
+                case "dss_stone@corpitsvcs.com":
+                case "dss_gioseffi":
+                case "dss_gioseffi@corpitsvcs.com":
+                case "dss_franks":
+                case "dss_franks@corpitsvcs.com":
+                case "dss_asmann1":
+                case "dss_asmann1@corpitsvcs.com":
+                case "dss_collins":
+                case "dss_collins@corpitsvcs.com":
+                case "dss_kimball":
+                case "dss_kimball@corpitsvcs.com":
+                case "dss_haben":
+                case "dss_haben@corpitsvcs.com":
+                case "dss_colon":
+                case "dss_colon@corpitsvcs.com":
+                    if (cred.getUsername().toLowerCase().contains("@corpitsvcs.com"))
+                        credentials.put("username", cred.getUsername().toLowerCase());
+                    else
+                        credentials.put("username", cred.getUsername().toLowerCase() + "@corpitsvcs.com");
+                    credentials.put("password", cred.getPassword());
+                    return credentials;
+                default:
+                    if ("prod".equalsIgnoreCase(cred.platform))
+                        return null;
+                    return getDefaultNonUserPsw();
+            }
+    }
+
+    private Map<String, String> getDefaultNonUserPsw() {
+        Map<String, String> credentials = new HashMap<>();
+        sauceLoginCred = sauceLoginCred == null ? System.getenv("SAUCELAB_NON_USER_IDS") : sauceLoginCred;
+
+        if (StringUtils.isBlank(sauceLoginCred)) {
+            return credentials;
+        }
+
+        // Split sauceLoginCred by SPLITUSER to get individual user credentials
+        String[] userCredentialPairs = sauceLoginCred.split("-SPLITUSER-");
+
+        String defaultCredentials = null;
+
+        for (String userCredPair : userCredentialPairs) {
+            String trimmedPair = userCredPair.trim();
+
+            if (StringUtils.isBlank(trimmedPair)) {
+                continue;
+            }
+
+            // Track the default credentials entry
+            if (trimmedPair.startsWith("default_")) {
+                defaultCredentials = trimmedPair;
+            }
+        }
+
+        // If not found, return the default credentials
+        if (StringUtils.isNotBlank(defaultCredentials)) {
+            String credentialsPart = defaultCredentials.substring("default_".length());
+            String[] parts = credentialsPart.split("-SPLITPSW-");
+
+            if (parts.length >= 2) {
+                credentials.put("username", parts[0].trim());
+                credentials.put("password", parts[1].trim());
+            }
+        }
+        return credentials;
+    }
+
+    private String getNonUserPassword(String username) {
+        if (StringUtils.isBlank(username))
+            return null;
+
+        if (sauce_login_password != null)
+            return sauce_login_password;
+
+        String userSpecificSaucePsw=
+                System.getenv(username + "sauce_password");
+
+        if (StringUtils.isNotBlank(userSpecificSaucePsw)) {
+            return userSpecificSaucePsw;
+        }
+
+        return System.getenv("sauce_login_password"); // default sauce non user psw.
+    }
+
+    private String getNonUserId(String username) {
+        if (StringUtils.isBlank(username))
+            return null;
+
+        if (sauce_login_username != null)
+            return sauce_login_username;
+
+        String userSpecificSauceName=
+                System.getenv(username + "sauce_username");
+
+        if (StringUtils.isNotBlank(userSpecificSauceName)) {
+            return userSpecificSauceName;
+        }
+
+        return System.getenv("sauce_login_username"); // default sauce non user id.
+    }
+
+
+    public boolean reSignIn(SessionCred cred, WebDriver driver) {
+        SSOSignInPage signIn = new SSOSignInPage(driver);
+        if (!signIn.ssoSignInTest(cred.getUsername(), cred.getPassword()))
+            return false;
+        return true;
+    }
+
+    public WebDriver loginToICUE(SessionCred cred) {
+        WebDriver driver = initMyBrowser(cred);
+        if (driver == null) {
+            return null;
+        }
+        logger.debug("Selenium log in as - " + cred.getUsername() + "|platform - " + cred.getPlatform());
+        if (StringUtils.isBlank(cred.getPassword())) {
+            logger.error("Selenium exception - Password is null");
+            logOut(driver);
+            return null;
+        }
+        return signInToICUE(cred, driver);
+    }
+
+
+    protected WebDriver signInToICUE(SessionCred cred, WebDriver driver) {
+        String platform = cred.getPlatform().toLowerCase();
+
+        if (cred.getPlatform().equalsIgnoreCase("master"))
+            driver.get("https://icuemaster.uhc.com/icue/");
+        else if (cred.getPlatform().equalsIgnoreCase("bravo"))
+            driver.get("https://icuebravo.uhc.com/icue/");
+        else if (cred.getPlatform().equalsIgnoreCase("alpha"))
+            driver.get("https://icuealpha.uhc.com/icue/");
+        else if (platform.equalsIgnoreCase("Stage"))
+            driver.get("https://icuestage.uhc.com/icue/");
+        else
+            return null;
+        try {
+            logger.info("ICUE login platform " + platform);
+            Thread.sleep(4000);
+            driver.manage().window().maximize();
+            ICUESignInPage icueSignInPage = new ICUESignInPage(driver);
+            if (!icueSignInPage.signIn(cred.getUsername(), cred.getPassword()))
+                return null;
+            return driver;
+        } catch (NoSuchElementException | InterruptedException e) {
+            logger.error("signInToICUE Failed to sign in to ICUE UI ::" + e.getMessage());
+            logOut(driver);
+            return null;
+        }
+    }
+
+    public WebDriver loginToNimbus(SessionCred cred) {
+        WebDriver driver = initMyBrowser(cred);
+        if (driver == null) {
+            return null;
+        }
+        logger.debug("Selenium log in as - " + cred.getUsername() + "|platform - " + cred.getPlatform());
+        if (StringUtils.isBlank(cred.getPassword())) {
+            logger.error("Selenium exception - Password is null");
+            logOut(driver);
+            return null;
+        }
+        return signInToNIMBUS(cred, driver);
+    }
+
+
+    protected WebDriver signInToNIMBUS(SessionCred cred, WebDriver driver) {
+        String platform = cred.getPlatform().toLowerCase();
+
+        if (cred.getPlatform().equalsIgnoreCase("master"))
+            driver.get("https://nebulapcpapi-cirrusmaster.ocp-elr-core-nonprod.optum.com/");
+        else if (cred.getPlatform().equalsIgnoreCase("alpha"))
+            driver.get("https://nebulapcpapi-cirrusalpha.ocp-ctc-core-nonprod.optum.com/");
+        else
+            return null;
+        try {
+            //TODO
+            logger.info("Nimbus login platform " + platform);
+            return driver;
+        } catch (NoSuchElementException e) {
+            logger.error("signInToNIMBUS Failed :" + e.getMessage());
+            logOut(driver);
+            return null;
+        }
+    }
+
+    public WebDriver loginToSafes(SessionCred cred) {
+        WebDriver driver = initMyBrowser(cred, "SAFES");
+        if (driver == null) {
+            return null;
+        }
+        return signInToSafes(cred, driver);
+    }
+
+    protected WebDriver signInToSafes(SessionCred cred, WebDriver driver) {
+        driver.get("https://safes-stage.uhc.com/SAFES2/SafesLogin.aspx");
+        try {
+            SafesLoginPage safesLoginPage = new SafesLoginPage(driver);
+            try {
+                if (safesLoginPage.login(safes_login_username == null ? System.getenv("safes_login_username")
+                        : safes_login_username, safes_login_password == null ? System.getenv("safes_login_password")
+                        : safes_login_password))
+                return driver;
+            } catch (Exception e) {
+                logger.error("Safes signIn Failed :: " + e.getMessage());
+                return null;
+            }
+            return driver;
+        } catch (NoSuchElementException e) {
+            logger.error("signInToSafes Failed ::" + e.getMessage());
+            logOut(driver);
+            return null;
+        }
+    }
+    public WebDriver loginToSurest(SessionCred cred) {
+        WebDriver driver = initMyBrowser(cred, "SUREST");
+        if (driver == null) {
+            return null;
+        }
+        return signInToSurest(cred, driver);
+    }
+
+    private WebDriver initPdutBrowser(SessionCred cred, boolean useStageTunnel) {
+        WebDriver driver = null;
+        String browser = useStageTunnel ? "SAUCECHROME_STAGE" : "SAUCECHROME";
+        try {
+            logger.debug("initPdutBrowser - Initializing " + browser + " driver for " + SeleniumJobName.PDUT_SUBMIT_QUERY.getCode());
+            MyDriver webManager = new MyDriver();
+            driver = webManager.getDeviceDriver(browser, cred, SeleniumJobName.PDUT_SUBMIT_QUERY.getCode());
+            if (driver != null) {
+                driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(WAIT_SEC));
+                driver.manage().deleteAllCookies();
+            }
+            return driver;
+        } catch (Exception e) {
+            logger.error(cred.getLogPref() + "Error initializing PDUT " + browser + " driver - " + e.getMessage());
+            return driver;
+        }
+    }
+
+    public WebDriver loginToPdut(SessionCred cred, String pdutUsername, String pdutPassword) {
+        String username = StringUtils.isNotBlank(pdutUsername) ? pdutUsername
+                : (StringUtils.isNotBlank(pdut_login_username) ? pdut_login_username : System.getenv("pdut_login_username"));
+        String password = StringUtils.isNotBlank(pdutPassword) ? pdutPassword
+                : (StringUtils.isNotBlank(pdut_login_password) ? pdut_login_password : System.getenv("pdut_login_password"));
+        if (StringUtils.isBlank(username) || StringUtils.isBlank(password)) {
+            logger.error("Selenium PDUT exception - Username or Password is blank");
+            return null;
+        }
+
+        // Try Optum-Stage tunnel first for pdut-stage / authgateway1-stg, then fall back to Optum-Prd
+        WebDriver driver = initPdutBrowser(cred, true);
+        if (driver != null) {
+            driver = signInToPdut(driver, username, password);
+            if (driver != null) {
+                return driver;
+            }
+        }
+
+        logger.warn("PDUT login via Optum-Stage tunnel failed; retrying with Optum-Prd tunnel...");
+        driver = initPdutBrowser(cred, false);
+        if (driver == null) {
+            return null;
+        }
+        return signInToPdut(driver, username, password);
+    }
+
+    protected WebDriver signInToPdut(WebDriver driver, String username, String password) {
+        try {
+            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+            driver.get("https://pdut-stage.optum.com/welcome");
+            PageObject.sleep(3000);
+            Object navStatus = ((org.openqa.selenium.JavascriptExecutor) driver).executeScript(
+                    "var e = performance.getEntriesByType('navigation'); return e && e.length ? e[0].responseStatus : 'unknown';");
+            logger.info("signInToPdut - Landed on URL: " + driver.getCurrentUrl()
+                    + " | Title: " + driver.getTitle() + " | HTTPStatus: " + navStatus);
+
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(45));
+
+            // Wait for either Microsoft Azure AD login (#i0116 / loginfmt) or PDUT main app (already signed in)
+            wait.until(d -> !d.findElements(By.id("i0116")).isEmpty()
+                    || !d.findElements(By.name("loginfmt")).isEmpty()
+                    || !d.findElements(By.id("react-root")).isEmpty());
+
+            if (driver.findElements(By.id("react-root")).isEmpty()) {
+                By userLocator = !driver.findElements(By.id("i0116")).isEmpty() ? By.id("i0116") : By.name("loginfmt");
+                WebElement loginInput = wait.until(ExpectedConditions.elementToBeClickable(userLocator));
+                loginInput.clear();
+                loginInput.sendKeys(username);
+
+                WebElement nextBtn = wait.until(ExpectedConditions.elementToBeClickable(By.id("idSIButton9")));
+                nextBtn.click();
+
+                By passLocator = By.cssSelector("#i0118, input[name='passwd']");
+                WebElement passwordInput = wait.until(ExpectedConditions.elementToBeClickable(passLocator));
+                passwordInput.clear();
+                passwordInput.sendKeys(password);
+
+                PageObject.sleep(1000);
+                WebElement signInBtn = wait.until(ExpectedConditions.elementToBeClickable(By.id("idSIButton9")));
+                signInBtn.click();
+
+                // Handle optional "Stay signed in?" prompt if Azure AD displays it
+                try {
+                    WebDriverWait shortWait = new WebDriverWait(driver, Duration.ofSeconds(8));
+                    shortWait.until(d -> d.getCurrentUrl().contains("pdut-stage.optum.com")
+                            || !d.findElements(By.id("idBtn_Back")).isEmpty());
+                    if (!driver.getCurrentUrl().contains("pdut-stage.optum.com")
+                            && !driver.findElements(By.id("idBtn_Back")).isEmpty()) {
+                        driver.findElement(By.id("idBtn_Back")).click();
+                    }
+                } catch (Exception ignored) {
+                    // Proceed to wait for PDUT redirect below
+                }
+
+                wait.until(ExpectedConditions.urlContains("pdut-stage.optum.com"));
+            }
+
+            logger.info("signInToPdut - Signed in successfully. Current URL: " + driver.getCurrentUrl());
+            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(WAIT_SEC));
+            return driver;
+        } catch (Exception e) {
+            String currentUrl = "";
+            String title = "";
+            String bodySnippet = "";
+            Object navStatus = "unknown";
+            try {
+                currentUrl = driver.getCurrentUrl();
+                title = driver.getTitle();
+                navStatus = ((org.openqa.selenium.JavascriptExecutor) driver).executeScript(
+                        "var e = performance.getEntriesByType('navigation'); return e && e.length ? e[0].responseStatus : 'unknown';");
+                String src = driver.getPageSource();
+                if (src != null) {
+                    bodySnippet = src.length() > 1200 ? src.substring(0, 1200) : src;
+                }
+            } catch (Exception ignored) {
+                // ignore
+            }
+            logger.error("signInToPdut Failed :: URL=" + currentUrl + " | HTTPStatus=" + navStatus
+                    + " | Title=" + title + " | PageSnippet=" + bodySnippet + " | Error=" + e.getMessage());
+            logOut(driver);
+            return null;
+        }
+    }
+
+    protected WebDriver signInToSurest(SessionCred cred, WebDriver driver) {
+        driver.get("https://admin-integration.dev-surest.com/bind/login");
+        try {
+            SurestLoginPage surestLoginPage = new SurestLoginPage(driver);
+            try {
+               surestLoginPage.login(surest_login_username == null ? System.getenv("surest_login_username")
+                       : surest_login_username, surest_login_password == null ? System.getenv("surest_login_password")
+                       : surest_login_password);
+            } catch (Exception e) {
+                logger.error("Surest signIn Failed :: " + e.getMessage());
+                return null;
+            }
+            return driver;
+        } catch (NoSuchElementException e) {
+            logger.error("signInToSurest Failed ::" + e.getMessage());
+            logOut(driver);
+            return null;
+        }
+    }
+
+    public WebDriver loginToCirrusLocally(SessionCred cred) {
+        WebDriver driver = initMyBrowserLocally(cred);
+        if (driver == null) {
+            // try again
+            driver = initMyBrowserLocally(cred);
+            if (driver == null)
+                return null;
+        }
+        logger.debug("Selenium log in as - " + cred.getUsername() + "|platform - " + cred.getPlatform());
+        if (StringUtils.isBlank(cred.getPassword())) {
+            logger.error("Selenium exception - Password is null");
+            logOut(driver);
+            return null;
+        }
+        return signInToCirrus(cred, driver);
+    }
+
+    private WebDriver initMyBrowserLocally(SessionCred cred) {
+        WebDriver driver = null;
+        try {
+            logger.debug("initMyBrowser - Initializing device driver");
+
+            MyDriver webManager = new MyDriver();
+            driver = webManager.getDeviceDriver("LOCALCHROME", cred);
+            driver.manage().timeouts().implicitlyWait(WAIT_SEC, TimeUnit.SECONDS);
+
+            return driver;
+        } catch (Exception e) {
+            logger.error(cred.getLogPref() + "Error initializing device driver for - " + e.getMessage());
+            return driver;
+        }
+    }
+
+    public WebDriver loginToCirrus(SessionCred cred, SeleniumJobName jobName) {
+        WebDriver driver = initMyBrowser(cred, jobName.getCode());
+        if (driver == null) {
+            return null;
+        }
+        logger.debug("Selenium log in as - " + cred.getUsername() + "|platform - " + cred.getPlatform());
+        if (StringUtils.isBlank(cred.getPassword())) {
+            logger.error("Selenium exception - Password is null");
+            logOut(driver);
+            return null;
+        }
+        return signInToCirrus(cred, driver);
+    }
+    public WebDriver loginToOBM(SessionCred cred) {
+        WebDriver driver = initOBMBrowser(cred);
+        if (driver == null) {
+            return null;
+        }
+        return signInToOBM(cred, driver);
+    }
+    protected WebDriver signInToOBM(SessionCred cred, WebDriver driver) {
+        String platform = cred.getPlatform().toLowerCase();
+//        String username = tdeg_obm_db == null ? System.getenv("tdeg_obm_db") : tdeg_obm_db;
+//        String password = tdeg_obm_pass == null ? System.getenv("tdeg_obm_pass") : tdeg_obm_pass;
+        String username = cred.getUsername();
+        String password = cred.getPassword();
+
+        String encodedCredentials = Base64.getEncoder().encodeToString((username + ":" + password).getBytes());
+        // Construct the URL with the encoded credentials
+        String urlWithCredentials = "https://" + encodedCredentials + "@imdesktop-stg.uhc.com";
+        // Navigate to the URL
+        driver.get(urlWithCredentials);
+
+        driver.manage().deleteAllCookies();
+        if (cred.getPlatform().equalsIgnoreCase("master"))
+            driver.get("https://imdesktop-pp.uhc.com");
+        else if (cred.getPlatform().equalsIgnoreCase("alpha"))
+            driver.get("https://imdesktop-stg.uhc.com");
+        else
+            return null;
+        try {
+            OBMLogInPage obmLogInPage = new OBMLogInPage(driver);
+            try {
+                 driver.navigate().refresh();
+                if (obmLogInPage.obmSignIn(username, password))
+                    return driver;
+            } catch (Exception e) {
+                logger.error("OBM signIn Failed :: " + e.getMessage());
+                return null;
+            }
+            return driver;
+        } catch (NoSuchElementException e) {
+            logger.error("signInToOBM Failed ::" + e.getMessage());
+            logOut(driver);
+            return null;
+        }
+    }
+
+    public static void main(String[] args) {
+
+        SessionCred cred = new SessionCred("dss_nonprod@corpitsvcs.com", "****", "alpha", "TDEG", null, null, null,"tdeg_cirrus_db","*****", "", "");
+
+        WebDriver driver = null;
+        WebManager webManager = new WebManager();
+        if ((driver = webManager.loginToCirrus(cred)) == null) {
+            PageObject.sleep(5000);
+        }
+        WebManager.logOut(driver);
     }
 }
