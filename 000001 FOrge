@@ -1,5 +1,43 @@
-# 1. Check if the .jks truststore file exists at the configured path
-Test-Path 'C:\Users\jchowdha\Downloads\standard_trusts_8.jks'
+UPDATE benefitPlan SET benPlanEffDate = '2024-01-01', benPlanExpDate = '9999-12-31' WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A' AND benPlanEffDate 
+> '2024-01-01';
+UPDATE carrierlobplan SET effectiveDate = '2024-01-01' , expirationDate = '9999-12-31' WHERE planId IN ('MNS0300229') AND effectiveDate > '2024-01-01';
+UPDATE benefitPlanTradingPartner SET effectiveDate = '2024-01-01', expirationDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND effectiveDate > '2024-01-01';
+UPDATE beneMaxPeriod SET maximumEffDate = '2024-01-01' , maximumExpDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND maximumEffDate > '2024-01-01';
+UPDATE benedeductibleperiod SET deductibleEffDate = '2024-01-01', deductibleExpDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND deductibleEffDate > '2024-01-01';
+UPDATE beneplanaddress SET effectiveDate = '2024-01-01', expirationDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND effectiveDate > '2024-01-01';
+UPDATE beneNetworkSched SET beneNetworkSchedEffDate = '2024-01-01', beneNetworkSchedExpDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND beneNetworkSchedEffDate > '2024-01-01';
+UPDATE benePlanPhoneNumber SET effectiveDate = '2024-01-01', expirationDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND effectiveDate > '2024-01-01';
+UPDATE benePlanRelationship SET effectiveDate = '2024-01-01', expirationDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND effectiveDate > '2024-01-01';
+UPDATE benePlanSettings SET benPlanEffDate = '2024-01-01', benPlanExpDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND benPlanEffDate > '2024-01-01';
+UPDATE beneStoplossOOPPeriod SET stoplossOOPEffDate = '2024-01-01', stoplossOOPExpDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND stoplossOOPEffDate > '2024-01-01';
+UPDATE beneExternalID SET externalIDEffDate = '2024-01-01', externalIDExpDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND externalIDEffDate > '2024-01-01';
 
-# 2. Pull the exact login error from the app log
-Select-String -Path 'C:\Users\jchowdha\DSSNew\polaris-tdm_tdm-dss\logs\*.log' -Pattern 'ldap|LDAP|LoginError|platformError|No DB|can''t log|authenticated' | Select-Object -Last 10
+UPDATE benefitPlanCode SET benefitCodeEffDate = '2024-01-01', benefitCodeExpDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND benefitCodeEffDate > '2024-01-01'; 
+
+UPDATE beneStandardCompID SET effectiveDate = '2024-01-01', expirationDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND effectiveDate > '2024-01-01';
+UPDATE beneplanperiodsettings SET benPlanEffDate = '2024-01-01', benPlanExpDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND benPlanEffDate > '2024-01-01';
+UPDATE beneAccumBypassPeriod SET beneAccumBypassEffDate = '2024-01-01', beneAccumBypassExpDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND beneAccumBypassEffDate > '2024-01-01';
+UPDATE beneBaseRate SET effectiveDate = '2024-01-01', expirationDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND effectiveDate > '2024-01-01';
+UPDATE beneCoinsPeriod SET coinsEffDate = '2024-01-01', coinsExpDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND coinsEffDate > '2024-01-01';
+UPDATE BeneAttribSched SET effectiveDate = '2024-01-01', expirationDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND effectiveDate > '2024-01-01';
+UPDATE BeneCOCYear SET effectiveDate = '2024-01-01', expirationDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND effectiveDate > '2024-01-01';
+UPDATE BeneCopayPeriod SET copayEffDate = '2024-01-01', copayExpDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND copayEffDate > '2024-01-01';
+
+UPDATE BeneCostSharePeriod SET costShareEffDate = '2024-01-01', costShareExpDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND costShareEffDate > '2024-01-01';
+UPDATE BeneNetworkBaseRate SET effectiveDate = '2024-01-01', expirationDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND effectiveDate > '2024-01-01';
+UPDATE BeneNetworkSchedExternalID SET externalIDEffDate = '2024-01-01', externalIDExpDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND externalIDEffDate > '2024-01-01';
+UPDATE BeneTierNetworkProvDetail SET effectiveDate = '2024-01-01', expirationDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND effectiveDate > '2024-01-01';
+UPDATE BeneTierNetworkProv SET effectiveDate = '2024-01-01', expirationDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND effectiveDate > '2024-01-01';
+
+
+UPDATE BenePlanFulfillmentTextPeriod SET effectiveDate = '2024-01-01', expirationDate = '9999-12-31' WHERE benefitPlanVersionID IN (SELECT DISTINCT benefitPlanVersionID FROM benefitPlan WHERE planId IN ('MNS0300229') AND benPlanStatus = 'A') AND effectiveDate > '2024-01-01';
+
+UPDATE benefitBundle SET benefitBundleEffDate = '2024-01-01', benefitBundleExpDate = '9999-12-31' WHERE benefitBundleStatus = 'A' AND benefitBundleID IN ('3075731861') AND benefitBundleEffDate > '2024-01-01';
+                UPDATE benefitBundleActuarialValue SET actuarialValueEffDate = '2024-01-01', actuarialValueExpDate = '9999-12-31' WHERE benefitBundleID IN ('3075731861') AND actuarialValueEffDate > '2024-01-01';
+                UPDATE benefitBundleExtID SET effectiveDate = '2024-01-01', expirationDate = '9999-12-31' WHERE benefitBundleID IN ('3075731861') AND effectiveDate > '2024-01-01';
+                UPDATE benefitBundleOptionExtID SET effectiveDate = '2024-01-01', expirationDate = '9999-12-31' WHERE benefitBundleID IN ('3075731861') AND effectiveDate > '2024-01-01';
+                UPDATE benefitBundlePlanAccum SET bundleAccumEffDate = '2024-01-01', bundleAccumExpDate = '9999-12-31' WHERE benefitBundleID IN ('3075731861') AND bundleAccumEffDate > '2024-01-01';
+                UPDATE benefitBundleStandardCompID SET effectiveDate = '2024-01-01', expirationDate = '9999-12-31' WHERE benefitBundleID IN ('3075731861') AND effectiveDate > '2024-01-01';
+                UPDATE benefitBundleCrossControlAccum SET crossControlAccumEffDate = '2024-01-01', crossControlAccumExpDate = '9999-12-31' WHERE benefitBundleID IN ('3075731861') AND crossControlAccumEffDate > '2024-01-01';
+                UPDATE benefitBundleOption SET effectiveDate = '2024-01-01' WHERE benefitBundleID IN ('3075731861') AND effectiveDate > '2024-01-01';
+                UPDATE BenefitBundleMarketingName SET effectiveDate = '2024-01-01'  WHERE benefitBundleID IN ('3075731861') AND effectiveDate > '2024-01-01';
