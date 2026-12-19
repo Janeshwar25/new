@@ -1,0 +1,158 @@
+{
+    "title": "loginpdut",
+    "steps": [
+        {
+            "type": "setViewport",
+            "width": 965,
+            "height": 734,
+            "deviceScaleFactor": 1,
+            "isMobile": false,
+            "hasTouch": false,
+            "isLandscape": false
+        },
+        {
+            "type": "navigate",
+            "url": "chrome://newtab/",
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "chrome://newtab/",
+                    "title": "New Incognito Tab"
+                }
+            ]
+        },
+        {
+            "type": "navigate",
+            "url": "https://pdut-stage.optum.com/welcome",
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "https://pdut-stage.optum.com/welcome",
+                    "title": ""
+                }
+            ]
+        },
+        {
+            "type": "navigate",
+            "url": "https://login.microsoftonline.com/db05faca-c82a-4b9d-b9c5-0f64b6755421/oauth2/v2.0/authorize?client_id=7e95aaf6-8468-4d13-8658-09d3bd9617fd&response_type=code&redirect_uri=https%3A%2F%2Fauthgateway1-stg.entiam.uhg.com%2Fext%2Fmicrosoft-authn&response_mode=query&scope=openid+User.Read&state=csrfToken,0SmonRMqRNygEmSbMpnM%7CresumePath,%2Fas%2FhlSoP_RNbMFLvr6O%2Fresume%2Fas%2Fauthorization.ping",
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "https://login.microsoftonline.com/db05faca-c82a-4b9d-b9c5-0f64b6755421/oauth2/v2.0/authorize?client_id=7e95aaf6-8468-4d13-8658-09d3bd9617fd&response_type=code&redirect_uri=https%3A%2F%2Fauthgateway1-stg.entiam.uhg.com%2Fext%2Fmicrosoft-authn&response_mode=query&scope=openid+User.Read&state=csrfToken,0SmonRMqRNygEmSbMpnM%7CresumePath,%2Fas%2FhlSoP_RNbMFLvr6O%2Fresume%2Fas%2Fauthorization.ping",
+                    "title": "Redirecting"
+                }
+            ]
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Enter user name as instructed below in GREY Box"
+                ],
+                [
+                    "#i0116"
+                ],
+                [
+                    "xpath///*[@id=\"i0116\"]"
+                ],
+                [
+                    "pierce/#i0116"
+                ]
+            ],
+            "offsetY": 18.175003051757812,
+            "offsetX": 240.19998168945312
+        },
+        {
+            "type": "change",
+            "value": "usernb@corpitsvcs.com",
+            "selectors": [
+                [
+                    "aria/Enter user name as instructed below in GREY Box"
+                ],
+                [
+                    "#i0116"
+                ],
+                [
+                    "xpath///*[@id=\"i0116\"]"
+                ],
+                [
+                    "pierce/#i0116"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Next"
+                ],
+                [
+                    "#idSIButton9"
+                ],
+                [
+                    "xpath///*[@id=\"idSIButton9\"]"
+                ],
+                [
+                    "pierce/#idSIButton9"
+                ],
+                [
+                    "text/Next"
+                ]
+            ],
+            "offsetY": 18.17498779296875,
+            "offsetX": 38.20001220703125
+        },
+        {
+            "type": "change",
+            "value": "f*LQBi94Uhc;83(-ZJ5/iwGg!$bqkM",
+            "selectors": [
+                [
+                    "aria/Enter the password for usernb@corpitsvcs.com"
+                ],
+                [
+                    "#i0118"
+                ],
+                [
+                    "xpath///*[@id=\"i0118\"]"
+                ],
+                [
+                    "pierce/#i0118"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Sign in"
+                ],
+                [
+                    "#idSIButton9"
+                ],
+                [
+                    "xpath///*[@id=\"idSIButton9\"]"
+                ],
+                [
+                    "pierce/#idSIButton9"
+                ],
+                [
+                    "text/Sign in"
+                ]
+            ],
+            "offsetY": 13.17498779296875,
+            "offsetX": 88.20001220703125,
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "https://pdut-stage.optum.com/?code=MzJxeW5TYdoEOh_ixVYeVbb0j5Ge9kO_ERMAAABn",
+                    "title": ""
+                }
+            ]
+        }
+    ]
+}
