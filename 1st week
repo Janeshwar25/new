@@ -1,1 +1,141 @@
-git remote set-url origin https://github.com/Janeshwar25/DSSNew.git
+ :: Spring Boot ::               (v3.5.14)
+
+[INFO ] 2026-12-19 17:28:20.234 [background-preinit] Version:21 -  HV000001: Hibernate Validator 8.0.3.Final
+[INFO ] 2026-12-19 17:28:20.265 [main] Application:53 -  Starting Application using Java 21.0.2 with PID 34128 (C:\Users\jchowdha\DSSNew\target\classes started by jchowdha in C:\Users\jchowdha\DSSNew)
+[DEBUG] 2026-12-19 17:28:20.275 [main] Application:54 -  Running with Spring Boot v3.5.14, Spring v6.2.19
+[INFO ] 2026-12-19 17:28:20.275 [main] Application:652 -  No active profile set, falling back to 1 default profile: "default"
+[INFO ] 2026-12-19 17:28:21.790 [main] RepositoryConfigurationDelegate:145 -  Bootstrapping Spring Data LDAP repositories in DEFAULT mode.
+[INFO ] 2026-12-19 17:28:21.873 [main] RepositoryConfigurationDelegate:213 -  Finished Spring Data repository scanning in 75 ms. Found 0 LDAP repository interfaces.
+[INFO ] 2026-12-19 17:28:22.323 [main] TomcatWebServer:111 -  Tomcat initialized with port 8080 (http)
+Dec 19, 2026 5:28:22 PM org.apache.coyote.AbstractProtocol init
+INFO: Initializing ProtocolHandler ["http-nio-8080"]
+Dec 19, 2026 5:28:22 PM org.apache.catalina.core.StandardService startInternal
+INFO: Starting service [Tomcat]
+Dec 19, 2026 5:28:22 PM org.apache.catalina.core.StandardEngine startInternal
+INFO: Starting Servlet engine: [Apache Tomcat/11.0.22]
+Dec 19, 2026 5:28:22 PM org.apache.catalina.core.ApplicationContext log
+INFO: Initializing Spring embedded WebApplicationContext
+[INFO ] 2026-12-19 17:28:22.398 [main] ServletWebServerApplicationContext:301 -  Root WebApplicationContext: initialization completed in 2101 ms
+[INFO ] 2026-12-19 17:28:23.046 [main] Version:44 - VCjYM6B6Lrli| HHH000412: Hibernate ORM core version 6.6.3.Final
+[INFO ] 2026-12-19 17:28:23.732 [main] RegionFactoryInitiator:50 - VCjYM6B6Lrli| HHH000026: Second-level cache disabled
+[INFO ] 2026-12-19 17:28:26.118 [main] pooling:157 - VCjYM6B6Lrli| HHH10001005: Database info:
+        Database JDBC URL [Connecting through datasource 'org.springframework.jdbc.datasource.DriverManagerDataSource@2fafa7b5']
+        Database driver: undefined/unknown
+        Database version: 11.0
+        Autocommit mode: undefined/unknown
+        Isolation level: undefined/unknown
+        Minimum pool size: undefined/unknown
+        Maximum pool size: undefined/unknown
+[INFO ] 2026-12-19 17:28:27.071 [main] JtaPlatformInitiator:59 - VCjYM6B6Lrli| HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+[INFO ] 2026-12-19 17:28:27.213 [main] DssConfigService:56 - VCjYM6B6Lrli| Initializing configuration cache on startup...
+[INFO ] 2026-12-19 17:28:27.213 [main] DssConfigService:68 - VCjYM6B6Lrli| Refreshing configuration cache...
+Hibernate: select dcd1_0.config_key,dcd1_0.config_value from DssConfigurationDetail dcd1_0
+[INFO ] 2026-12-19 17:28:30.722 [main] DssConfigService:80 - VCjYM6B6Lrli| Configuration cache refreshed successfully. Total configs loaded: 22
+[INFO ] 2026-12-19 17:28:30.786 [main] ReferenceDataService:116 - VCjYM6B6Lrli| Reference data loaded successfully with 7 categories
+[INFO ] 2026-12-19 17:28:30.786 [main] ChatGPTService:220 - VCjYM6B6Lrli| Initializing configuration cache on startup...
+[INFO ] 2026-12-19 17:28:30.786 [main] ChatGPTService:240 - VCjYM6B6Lrli| Refreshing configuration cache...
+Hibernate: select dcd1_0.config_key,dcd1_0.config_value from DssConfigurationDetail dcd1_0 where dcd1_0.config_key in (?,?,?,?,?,?,?,?,?,?)
+[INFO ] 2026-12-19 17:28:33.687 [main] ChatGPTService:265 - VCjYM6B6Lrli| Configuration cache refreshed successfully. Total configs loaded: 10
+[INFO ] 2026-12-19 17:28:33.731 [main] DssConfigLoader:124 - VCjYM6B6Lrli| Bridged 2 Spring properties ΓåÆ System properties (env=local).
+[INFO ] 2026-12-19 17:28:33.731 [main] DssConfigLoader:98 - VCjYM6B6Lrli| DSS_ENV resolved to 'local' ΓÇö published as system property.
+[WARN ] 2026-12-19 17:28:33.731 [main] K8sSecretUtil:49 - VCjYM6B6Lrli| Kubeconfig not found at C:\Users\jchowdha\.kube\config ΓÇö skipping K8s API
+[WARN ] 2026-12-19 17:28:33.731 [main] DssConfigLoader:176 - VCjYM6B6Lrli| No config source available (K8s mount/API/classpath all skipped or failed). App will rely on OS env vars and Spring properties. (env=local)
+[INFO ] 2026-12-19 17:28:33.731 [main] DssConfigLoader:302 - VCjYM6B6Lrli| S3 fetch disabled; cert not in cache for key 'STANDARD_TRUST'. Expecting env/K8s/classpath.
+[INFO ] 2026-12-19 17:28:33.731 [main] DssConfigLoader:302 - VCjYM6B6Lrli| S3 fetch disabled; cert not in cache for key 'cert_prod_api'. Expecting env/K8s/classpath.
+[INFO ] 2026-12-19 17:28:33.731 [main] DssConfigLoader:302 - VCjYM6B6Lrli| S3 fetch disabled; cert not in cache for key 'SAFES_TRUST'. Expecting env/K8s/classpath.
+[INFO ] 2026-12-19 17:28:33.731 [main] DssConfigLoader:302 - VCjYM6B6Lrli| S3 fetch disabled; cert not in cache for key 'OPTUM_CERT_LOCAL'. Expecting env/K8s/classpath.
+[INFO ] 2026-12-19 17:28:33.731 [main] DssConfigLoader:302 - VCjYM6B6Lrli| S3 fetch disabled; cert not in cache for key 'ldap.pem.location'. Expecting env/K8s/classpath.
+[WARN ] 2026-12-19 17:28:33.962 [main] AnnotationConfigServletWebServerApplicationContext:636 - VCjYM6B6Lrli| Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'pdutSubmitQueryImpl': Injection of autowired dependencies failed
+[INFO ] 2026-12-19 17:28:33.972 [main] ApplicationLogs:44 - VCjYM6B6Lrli| Application shutting down - attempting final log sync to S3
+Dec 19, 2026 5:28:33 PM org.apache.catalina.core.StandardService stopInternal
+INFO: Stopping service [Tomcat]
+Dec 19, 2026 5:28:33 PM org.apache.catalina.loader.WebappClassLoaderBase checkThreadLocalsForLeaks
+WARNING: You need to add "--add-opens=java.base/java.lang=ALL-UNNAMED" to the JVM command line arguments to enable ThreadLocal memory leak detection. Alternatively, you can suppress this warning by disabling ThreadLocal memory leak detection.
+Dec 19, 2026 5:28:33 PM org.apache.catalina.loader.WebappClassLoaderBase clearReferencesRmiTargets
+WARNING: You need to add "--add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED" to the JVM command line arguments to enable RMI Target memory leak detection. Alternatively, you can suppress this warning by disabling RMI Target memory leak detection.
+[INFO ] 2026-12-19 17:28:33.979 [main] ConditionEvaluationReportLogger:82 - VCjYM6B6Lrli|
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+[ERROR] 2026-12-19 17:28:33.997 [main] SpringApplication:857 - VCjYM6B6Lrli| Application run failed
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'pdutSubmitQueryImpl': Injection of autowired dependencies failed
+        at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:515)
+        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1457)
+        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:606)
+        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
+        at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
+        at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
+        at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
+        at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202)
+        at org.springframework.beans.factory.support.DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1235)
+        at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1201)
+        at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1130)
+        at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:991)
+        at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:628)
+        at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+        at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
+        at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
+        at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
+        at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+        at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+        at com.optum.cirrus.member.tdmdss.Application.main(Application.java:82)
+Caused by: org.springframework.util.PlaceholderResolutionException: Circular placeholder reference 'pdut_login_username' in value "${pdut_login_username:usernb@corpitsvcs.com}" <-- "${pdut_login_username:usernb@corpitsvcs.com}"
+        at org.springframework.util.PlaceholderResolutionException.withValue(PlaceholderResolutionException.java:81)
+        at org.springframework.util.PlaceholderParser$ParsedValue.resolve(PlaceholderParser.java:298)
+        at org.springframework.util.PlaceholderParser.replacePlaceholders(PlaceholderParser.java:131)
+        at org.springframework.util.PropertyPlaceholderHelper.replacePlaceholders(PropertyPlaceholderHelper.java:114)
+        at org.springframework.core.env.AbstractPropertyResolver.doResolvePlaceholders(AbstractPropertyResolver.java:293)
+        at org.springframework.core.env.AbstractPropertyResolver.resolvePlaceholders(AbstractPropertyResolver.java:256)
+        at org.springframework.context.support.PropertySourcesPlaceholderConfigurer.lambda$processProperties$0(PropertySourcesPlaceholderConfigurer.java:185)
+        at org.springframework.beans.factory.support.AbstractBeanFactory.resolveEmbeddedValue(AbstractBeanFactory.java:970)
+        at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1682)
+        at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1660)
+        at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:784)
+        at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:767)
+        at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:146)
+        at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:509)
+        ... 19 more
+Error : Error creating bean with name 'pdutSubmitQueryImpl': Injection of autowired dependencies failed[ERROR] 2026-12-19 17:28:33.997 [main] Application:85 - VCjYM6B6Lrli| Appicaition main :: Error creating bean with name 'pdutSubmitQueryImpl': Injection of autowired dependencies failed
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'pdutSubmitQueryImpl': Injection of autowired dependencies failed
+        at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:515)
+        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1457)
+        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:606)
+        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
+        at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
+        at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
+        at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
+        at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202)
+        at org.springframework.beans.factory.support.DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1235)
+        at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1201)
+        at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1130)
+        at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:991)
+        at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:628)
+        at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+        at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
+        at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
+        at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
+        at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+        at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+        at com.optum.cirrus.member.tdmdss.Application.main(Application.java:82)
+Caused by: org.springframework.util.PlaceholderResolutionException: Circular placeholder reference 'pdut_login_username' in value "${pdut_login_username:usernb@corpitsvcs.com}" <-- "${pdut_login_username:usernb@corpitsvcs.com}"
+        at org.springframework.util.PlaceholderResolutionException.withValue(PlaceholderResolutionException.java:81)
+        at org.springframework.util.PlaceholderParser$ParsedValue.resolve(PlaceholderParser.java:298)
+        at org.springframework.util.PlaceholderParser.replacePlaceholders(PlaceholderParser.java:131)
+        at org.springframework.util.PropertyPlaceholderHelper.replacePlaceholders(PropertyPlaceholderHelper.java:114)
+        at org.springframework.core.env.AbstractPropertyResolver.doResolvePlaceholders(AbstractPropertyResolver.java:293)
+        at org.springframework.core.env.AbstractPropertyResolver.resolvePlaceholders(AbstractPropertyResolver.java:256)
+        at org.springframework.context.support.PropertySourcesPlaceholderConfigurer.lambda$processProperties$0(PropertySourcesPlaceholderConfigurer.java:185)
+        at org.springframework.beans.factory.support.AbstractBeanFactory.resolveEmbeddedValue(AbstractBeanFactory.java:970)
+        at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1682)
+        at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1660)
+        at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:784)
+        at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:767)
+        at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:146)
+        at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:509)
+        ... 19 more
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  24.213 s
+[INFO] Finished at: 2026-12-19T17:28:34+05:30
+[INFO] ------------------------------------------------------------------------
+PS C:\Users\jchowdha\DSSNew>
